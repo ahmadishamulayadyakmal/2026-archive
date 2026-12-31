@@ -4,41 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My 2026 Archive: a year as a trail</title>
-<meta name="description" content="A year of code, research, video, language and photo work drawn as an adventure trail, built only from git logs and file dates.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23ffd27a%27/%3E%3C/svg%3E">
+<meta name="description" content="A year of code, research, video, language and photo work drawn as a walkable trail, built only from git logs and file dates.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%278%27 fill=%27%23ffd22e%27/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/fonts/epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#trail">Skip to the trail</a>
 
-<div class="bg" aria-hidden="true">
-  <div class="sky s-winter"></div><div class="sky s-spring" id="sk1"></div><div class="sky s-summer" id="sk2"></div><div class="sky s-autumn" id="sk3"></div>
-  <div class="stars"></div>
-  <div class="clouds"><i></i><i></i><i></i></div>
-  <svg class="ridge r-far" id="ridge1" preserveAspectRatio="none"></svg>
-  <svg class="ridge r-near" id="ridge2" preserveAspectRatio="none"></svg>
-  <div class="flies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
-
-<header class="hero">
-  <nav class="topnav" aria-label="Sections"><a href="#trail">Trail</a><a href="#log">Journey log</a><a href="#guide">Guide</a></nav>
-  <div class="heroin">
-    <p class="kicker">1 January to 31 December 2026</p>
-    <h1>My 2026 Archive<span>a year as a trail</span></h1>
-    <p class="sub">Twelve regions, one per month. Every landmark is a real event from git logs and file dates. Where nothing verified happened, the map stays foggy on purpose.</p>
-    <a class="btn go" href="#trail">Start walking</a>
-    <p class="hint">Scroll to walk. Tap a landmark to open it. Keyboard: Tab, then Enter.</p>
-  </div>
+<header class="top">
+  <nav class="pill" aria-label="Sections">
+    <a class="brand" href="#top" aria-label="2026 Archive, top of page"><span class="logo" aria-hidden="true"></span><span><b>Archive</b><small>A year as a trail</small></span></a>
+    <span class="links"><a href="#trail">Trail</a><a href="#log">Log</a><a href="#guide">Guide</a></span>
+    <a class="cta" href="#guide">Ask <i aria-hidden="true">&#8599;</i></a>
+  </nav>
 </header>
+
+<section class="hero" id="top">
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+  <svg class="scribbles" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <path pathLength="1" class="sc blue" d="M290 120C175 165 185 290 300 345c92 32 175-8 205-72"/>
+    <path pathLength="1" class="sc yellow" d="M130 322C280 306 440 292 610 282M160 345C310 330 470 318 640 306"/>
+    <path pathLength="1" class="sc orange" d="M700 110c70-30 50 130-20 180s-100 70-40 100 90-30 50-50"/>
+    <g class="ast purple"><path d="M120 440v36M102 458h36M107 445l26 26M133 445l-26 26"/></g>
+    <g class="ast purple small"><path d="M770 470v26M757 483h26M761 474l18 18M779 474l-18 18"/></g>
+  </svg>
+  <div class="heroin">
+    <h1><span class="big">2026</span><span class="small">My Archive, a year as a trail</span></h1>
+    <p class="tag">1 January to 31 December 2026. Every landmark is a real event from git logs and file dates.</p>
+    <a class="btn go" href="#trail">Start walking <i aria-hidden="true">&#8595;</i></a>
+  </div>
+  <p class="statement"><span>Twelve regions.</span> <span class="dim">Where nothing verified happened, the map stays foggy on purpose.</span></p>
+</section>
 
 <main>
   <p class="note statebar" id="loadstate" role="status">Loading the archive...</p>
 
   <section id="trail" aria-labelledby="h-trail">
     <div class="trailhead">
-      <h2 id="h-trail">The trail</h2>
+      <div class="headrow"><h2 id="h-trail" class="rv">The trail</h2><a class="mono more" href="#log">Journey log <i aria-hidden="true">&#8600;</i></a></div>
+      <p class="hint">Scroll to walk. Tap a landmark to open it. Keyboard: Tab, then Enter.</p>
       <div class="filters" role="group" aria-label="Show landmark types" id="filters"></div>
-      <p class="note" id="count" role="status" aria-live="polite"></p>
+      <p class="note mono" id="count" role="status" aria-live="polite"></p>
     </div>
     <div class="map" id="map">
       <svg class="mapsvg" id="mapsvg" aria-hidden="true" focusable="false"></svg>
@@ -63,16 +71,16 @@
   </section>
 
   <section id="log" class="wrap" aria-labelledby="h-log">
-    <h2 id="h-log">Journey log</h2>
+    <div class="headrow"><h2 id="h-log" class="rv">Journey log</h2></div>
     <p class="hint">What the traveller carried at the end of 2026. All numbers come from the same data file as the trail.</p>
     <ul class="inv" id="stats" aria-label="Year totals"></ul>
-    <h3 class="sub3">Elevation profile</h3>
+    <h3 class="sub3 rv">Elevation profile</h3>
     <p class="hint">Git commits per month. A month with no commits found sits on the valley floor.</p>
     <div class="curve" id="curve"></div>
   </section>
 
   <section id="guide" class="wrap" aria-labelledby="h-ask">
-    <h2 id="h-ask">Ask the guide (Gemini)</h2>
+    <div class="headrow"><h2 id="h-ask" class="rv">Ask the guide (Gemini)</h2></div>
     <div class="guide">
       <svg class="npc" viewBox="0 0 90 120" width="90" height="120" aria-hidden="true" focusable="false">
         <path class="cloak" d="M45 22 78 112H12z"/>
@@ -87,7 +95,7 @@
         <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key (kept for this tab only)">
         <label for="q">Your question</label>
         <textarea id="q" rows="2" maxlength="500">Which month was the busiest, and what happened in it?</textarea>
-        <button class="btn" id="go" type="button">Ask</button>
+        <button class="btn" id="go" type="button">Ask <i aria-hidden="true">&#8599;</i></button>
         <div class="answer" id="answer" role="status" aria-live="polite"></div>
       </div>
     </div>

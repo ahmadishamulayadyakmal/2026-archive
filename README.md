@@ -40,5 +40,11 @@ The "Ask my 2026" box calls the Gemini API from the browser.
 - Tested only in headless Chrome. No real phone, screen reader or Safari/Firefox test.
 
 ## Credits
-- Traveller, landmarks, icons, guide and map: drawn for this project as SVG. No outside art.
-- Motion: plain CSS and vanilla JavaScript. The traveller uses a rigged SVG (hip, knee, shoulder, elbow joints) driven by a walk phase that follows distance walked, and a critically damped spring that follows the scroll. No library, no third-party asset, nothing in site/vendor/. External libraries (lottie-web, GSAP, Lenis) were considered and skipped: they add 20-60 KB gzip and need no licence file here because none is used.
+- Style reference: the look and motion feel of https://anubi.io/ (paper white page, floating pill header, tilted floating cards, hand-drawn marks, words sliding up from a mask, soft ease-out). Only the general style was studied (see `deploy/V3_style_notes.md`). No image, video, logo, text, font file or code from that site is used.
+- Fonts (SIL Open Font License 1.1), served locally from `site/vendor/fonts/` with the licence files next to them:
+  - Epilogue, by Etcetera Type Co (display numbers and titles), from the npm package `@fontsource-variable/epilogue`.
+  - Bricolage Grotesque, by Mathieu Triay (body), from `@fontsource-variable/bricolage-grotesque`.
+  - IBM Plex Mono, by IBM (captions), from `@fontsource/ibm-plex-mono`.
+- Traveller, landmarks, icons, hand-drawn marks, guide and map: drawn for this project as SVG. No outside art.
+- Motion: plain CSS and vanilla JavaScript, no library. The traveller is a rigged SVG (hip, knee, shoulder, elbow joints) driven by a walk phase that follows distance walked, and a critically damped spring that follows the scroll. three.js, GSAP, Lenis and lottie-web were considered and skipped: not needed, and each adds 20-150 KB.
+- Total JavaScript: about 30 KB raw (site/app.js plus data), no third-party JS.

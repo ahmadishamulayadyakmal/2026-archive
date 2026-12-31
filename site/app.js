@@ -4,19 +4,19 @@
 
   function start(D) {
     var NS = "http://www.w3.org/2000/svg";
-    var COLORS = { code: "#ffb347", research: "#5ec8ff", video: "#ff6b6b", language: "#7ee08a", photo: "#c59bff" };
+    var COLORS = { code: "#f07a2a", research: "#175ecc", video: "#ee4b6a", language: "#7b61ff", photo: "#d9a400" };
     // category -> landmark type
     var KIND = { code: "Camp", research: "Forge", language: "Scroll", photo: "Lookout", video: "Film reel" };
     var CATS = [["code", "Camp (code)"], ["research", "Forge (research)"], ["language", "Scroll (language)"], ["photo", "Lookout (photo)"], ["video", "Film reel (video)"]];
     var ICON = {
-      code: '<path d="M4 40 24 8l20 32z"/><path d="M24 40c-7-4-6-10-1-15 1 4 7 6 6 11 0 2-2 4-5 4z" class="flame" style="fill:#fff1b8"/>',
-      research: '<path d="M6 18h30c0 6-5 8-9 9v4h6v7H11v-7h6v-4c-5 0-9-3-11-9z"/><circle class="sp" cx="32" cy="12" r="2.5" style="fill:#fff1b8"/><circle class="sp sp2" cx="38" cy="16" r="2" style="fill:#fff1b8"/>',
-      language: '<g class="sc"><rect x="12" y="10" width="24" height="30" rx="3"/><rect x="8" y="6" width="32" height="7" rx="3.5" style="fill:#f6ecd9"/><rect x="8" y="37" width="32" height="7" rx="3.5" style="fill:#f6ecd9"/><path d="M17 20h14M17 26h14M17 32h9" style="stroke:#1b1410;stroke-width:2.5;stroke-linecap:round;fill:none"/></g>',
-      photo: '<path d="M4 16h10l3-5h14l3 5h10v26H4z"/><circle cx="24" cy="29" r="9" style="fill:#1b1410;stroke:#f6ecd9;stroke-width:2"/><circle class="fl" cx="39" cy="21" r="2.4" style="fill:#fff1b8"/>',
-      video: '<g class="reel"><circle cx="24" cy="24" r="19"/><g style="fill:#1b1410"><circle cx="24" cy="12" r="4.5"/><circle cx="36" cy="24" r="4.5"/><circle cx="24" cy="36" r="4.5"/><circle cx="12" cy="24" r="4.5"/><circle cx="24" cy="24" r="3"/></g></g>'
+      code: '<path d="M4 40 24 8l20 32z"/><path d="M24 40c-7-4-6-10-1-15 1 4 7 6 6 11 0 2-2 4-5 4z" class="flame" style="fill:#fff"/>',
+      research: '<path d="M6 18h30c0 6-5 8-9 9v4h6v7H11v-7h6v-4c-5 0-9-3-11-9z"/><circle class="sp" cx="32" cy="12" r="2.5" style="fill:#ffd22e"/><circle class="sp sp2" cx="38" cy="16" r="2" style="fill:#ffd22e"/>',
+      language: '<g class="sc2"><rect x="12" y="10" width="24" height="30" rx="3"/><rect x="8" y="6" width="32" height="7" rx="3.5" style="fill:#131313"/><rect x="8" y="37" width="32" height="7" rx="3.5" style="fill:#131313"/><path d="M17 20h14M17 26h14M17 32h9" style="stroke:#fff;stroke-width:2.5;stroke-linecap:round;fill:none"/></g>',
+      photo: '<path d="M4 16h10l3-5h14l3 5h10v26H4z"/><circle cx="24" cy="29" r="9" style="fill:#fff;stroke:#131313;stroke-width:2"/><circle class="fl" cx="39" cy="21" r="2.4" style="fill:#fff"/>',
+      video: '<g class="reel"><circle cx="24" cy="24" r="19"/><g style="fill:#fff"><circle cx="24" cy="12" r="4.5"/><circle cx="36" cy="24" r="4.5"/><circle cx="24" cy="36" r="4.5"/><circle cx="12" cy="24" r="4.5"/><circle cx="24" cy="24" r="3"/></g></g>'
     };
     function icon(cat) { return '<svg class="ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + ICON[cat] + "</svg>"; }
-    var INV_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 3 7v10l9 5 9-5V7z" opacity=".9"/></svg>';
+    var INV_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.3L21 9l-5 4.2L17.5 20 12 16.6 6.5 20 8 13.2 3 9l6.8-.7z"/></svg>';
 
     var $ = function (id) { return document.getElementById(id); };
     function el(tag, cls, text) {
@@ -34,6 +34,46 @@
     var fmt = function (n) { return n.toLocaleString("en-US"); };
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     var s = D.stats;
+
+    // ---------- hero: floating cards from real events, word reveal ----------
+    var heroEl = $("top");
+    (function () {
+      var all = [];
+      D.months.forEach(function (m) { m.events.forEach(function (e) { all.push(e); }); });
+      var pick = [0, 3, 6, 9, 12, 15, 19, 23, 27];
+      // [left %, top %, tilt deg, scroll depth, width px, bob seconds]
+      var POS = [[3, 24, -6, .12, 150, 7], [19, 15, 4, .2, 160, 8.5], [41, 13, -3, .08, 150, 6.5], [62, 14, 5, .18, 164, 9], [80, 23, -4, .1, 150, 7.5],
+        [82, 53, 6, .22, 150, 8], [64, 76, -5, .14, 164, 6.8], [40, 79, 4, .1, 156, 9.2], [3, 54, -4, .2, 146, 7.2]];
+      var box = $("floaters");
+      pick.forEach(function (ix, n) {
+        var e = all[Math.min(ix, all.length - 1)], p = POS[n];
+        var c = el("div", "fc" + ([1, 3, 5, 6, 7, 8].indexOf(n) >= 0 ? " hm" : ""));
+        c.style.cssText = "--x:" + p[0] + "%;--y:" + p[1] + "%;--r:" + p[2] + "deg;--d:" + p[3] + ";--w:" + p[4] + "px;--t:" + p[5] + "s;--dl:-" + (n * 1.3).toFixed(1) + "s;--n:" + n + ";--c:" + COLORS[e.category];
+        var inner = el("div");
+        inner.appendChild(el("b", null, e.date.slice(5).replace("-", "/") + " " + KIND[e.category]));
+        inner.appendChild(el("span", null, e.title));
+        c.appendChild(inner);
+        box.appendChild(c);
+      });
+    })();
+    // words slide up from a mask
+    var rvs = [].slice.call(document.querySelectorAll(".rv")).concat([].slice.call(heroEl.querySelectorAll(".small,.tag")));
+    rvs.forEach(function (n) {
+      if (n.classList.contains("rv") === false) n.classList.add("rv");
+      var words = n.textContent.trim().split(/\s+/);
+      n.textContent = "";
+      words.forEach(function (w, i) {
+        var o = el("span", "w"), inn = el("span", null, w + (i < words.length - 1 ? "\u00a0" : ""));
+        o.style.setProperty("--i", i);
+        o.appendChild(inn); n.appendChild(o);
+      });
+    });
+    var rvIO = null;
+    if ("IntersectionObserver" in window) {
+      rvIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
+      rvs.forEach(function (n) { rvIO.observe(n); });
+    } else rvs.forEach(function (n) { n.classList.add("in"); });
+    requestAnimationFrame(function () { heroEl.classList.add("ready", "draw"); });
     $("note").textContent = D.note;
 
     // ---------- layout: one stop per sign, event or fog patch ----------
@@ -65,30 +105,33 @@
     msvg.setAttribute("preserveAspectRatio", "xMidYMin meet");
     var d = "M" + xAt(0).toFixed(1) + ",0";
     for (var yy = 20; yy <= H; yy += 20) d += " L" + xAt(Math.min(yy, H)).toFixed(1) + "," + Math.min(yy, H);
-    // parchment glow behind the trail
-    svgEl(msvg, "path", { d: d, fill: "none", stroke: "#000", "stroke-opacity": ".35", "stroke-width": 46, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    svgEl(msvg, "path", { d: d, fill: "none", stroke: "#f4e3b8", "stroke-opacity": ".18", "stroke-width": 30, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    svgEl(msvg, "path", { d: d, fill: "none", stroke: "#f4e3b8", "stroke-opacity": ".75", "stroke-width": 5, "stroke-dasharray": "1 14", "stroke-linecap": "round", "stroke-linejoin": "round" });
-    // trees, rocks and peaks (deterministic, kept off the trail)
+    // paper-style trail: soft grey band, dotted ink line
+    svgEl(msvg, "path", { d: d, fill: "none", stroke: "#131313", "stroke-opacity": ".05", "stroke-width": 58, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    svgEl(msvg, "path", { d: d, fill: "none", stroke: "#131313", "stroke-opacity": ".75", "stroke-width": 4, "stroke-dasharray": "1 13", "stroke-linecap": "round", "stroke-linejoin": "round" });
+    // hand-drawn marks (asterisks, loops, strokes) scattered off the trail, deterministic
     var seed = 7;
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    var deco = svgEl(msvg, "g", { "aria-hidden": "true" });
-    for (var n = 0; n < 150; n++) {
+    var deco = svgEl(msvg, "g", { "aria-hidden": "true", fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" });
+    var PAL = ["#175ecc", "#ffd22e", "#f07a2a", "#7b61ff"];
+    for (var n = 0; n < 110; n++) {
       var dy = rnd() * H, dx = 30 + rnd() * 940;
-      if (Math.abs(dx - xAt(dy)) < 95) continue;
-      var sz = 26 + rnd() * 34, t = rnd();
-      if (t < .62) {
-        svgEl(deco, "path", { d: "M" + dx + "," + (dy - sz) + " l" + sz * .38 + "," + sz * .55 + " h" + (-sz * .2) + " l" + sz * .3 + "," + sz * .45 + " h" + (-sz * .96) + " l" + sz * .3 + "," + (-sz * .45) + " h" + (-sz * .2) + "z", fill: "#0c2a1c", "fill-opacity": ".85" });
-      } else if (t < .85) {
-        svgEl(deco, "path", { d: "M" + (dx - sz * .7) + "," + dy + " l" + sz * .7 + "," + (-sz * 1.1) + " l" + sz * .35 + "," + sz * .5 + " l" + sz * .35 + "," + (-sz * .3) + " l" + sz * .7 + "," + sz * .9 + "z", fill: "#1a2433", "fill-opacity": ".9" });
+      if (Math.abs(dx - xAt(dy)) < 120) continue;
+      var sz = 14 + rnd() * 22, t0 = rnd(), col = PAL[Math.floor(rnd() * PAL.length)], rt = rnd() * 360;
+      var g = svgEl(deco, "g", { transform: "translate(" + dx.toFixed(1) + " " + dy.toFixed(1) + ") rotate(" + rt.toFixed(0) + ")", stroke: col, "stroke-width": 5, opacity: ".8" });
+      if (t0 < .4) {
+        svgEl(g, "path", { d: "M0 " + (-sz) + "V" + sz + "M" + (-sz) + " 0H" + sz + "M" + (-sz * .7) + " " + (-sz * .7) + "L" + sz * .7 + " " + sz * .7 + "M" + sz * .7 + " " + (-sz * .7) + "L" + (-sz * .7) + " " + sz * .7 });
+      } else if (t0 < .7) {
+        svgEl(g, "path", { d: "M" + (-sz * 1.6) + " 0q" + sz * .8 + " " + (-sz) + " " + sz * 1.6 + " 0t" + sz * 1.6 + " 0" });
+      } else if (t0 < .88) {
+        svgEl(g, "path", { d: "M" + (-sz * 1.5) + " 0H" + sz * 1.5, "stroke-width": 7 });
       } else {
-        svgEl(deco, "ellipse", { cx: dx, cy: dy, rx: sz * .5, ry: sz * .3, fill: "#2a2f3a", "fill-opacity": ".9" });
+        svgEl(g, "path", { d: "M0 0c" + sz * .9 + " " + (-sz * .9) + " " + sz * 1.4 + " " + sz * .5 + " 0 " + sz * .9 + "c" + (-sz * 1.4) + " " + (-sz * .3) + " " + (-sz * .4) + " " + (-sz * 1.6) + " " + sz * 1.2 + " " + (-sz * .6) });
       }
     }
-    // walked copy of the trail, revealed by clip-path as the traveller advances
+    // walked copy of the trail, revealed by clip-path as the traveller advances: yellow highlighter + ink line
     var wsvg = svgEl(null, "svg", { viewBox: "0 0 " + VW + " " + H, preserveAspectRatio: "xMidYMin meet" });
-    svgEl(wsvg, "path", { d: d, fill: "none", stroke: "#ffd27a", "stroke-opacity": ".35", "stroke-width": 34, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    svgEl(wsvg, "path", { d: d, fill: "none", stroke: "#ffe9a3", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    svgEl(wsvg, "path", { d: d, fill: "none", stroke: "#ffd22e", "stroke-width": 30, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-opacity": ".9" });
+    svgEl(wsvg, "path", { d: d, fill: "none", stroke: "#f07a2a", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" });
     var walked = $("walkedwrap");
     walked.appendChild(wsvg);
 
@@ -310,34 +353,14 @@
         posY = targetY; velY = 0; amp = 0; pose(0, 0); place2(posY); renderWorld(posY); trav.classList.remove("idle");
       } else {
         kick();
-        // season sky: month position 0..12, seasons centred on Jan.5(winter), Apr(spring), Jul(summer), Oct(autumn)
-        var p = posY / H * 12;
-        [["sk1", 4], ["sk2", 7], ["sk3", 10]].forEach(function (x) {
-          var dd = Math.abs(p - x[1]);
-          $(x[0]).style.opacity = Math.max(0, 1 - dd / 3).toFixed(2);
-        });
-        var w = innerWidth;
-        $("ridge1").style.transform = "translate3d(" + (-((sy * 0.05) % w)).toFixed(1) + "px,0,0)";
-        $("ridge2").style.transform = "translate3d(" + (-((sy * 0.12) % w)).toFixed(1) + "px,0,0)";
+        // hero cards drift with scroll (different depths)
+        if (sy < innerHeight * 1.2) heroEl.style.setProperty("--sy", (-sy).toFixed(0) + "px");
       }
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
     window.addEventListener("resize", measure);
     if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
     reduce.addEventListener && reduce.addEventListener("change", function () { jumpY = null; measure(); });
-
-    // ridges (periodic so the loop is seamless)
-    [["ridge1", [[1, 14, 0.4], [2, 7, 2.1], [3, 4, 4]], 38], ["ridge2", [[2, 12, 1.2], [3, 6, 3], [5, 3, 0]], 54]].forEach(function (r) {
-      var sv = $(r[0]);
-      sv.setAttribute("viewBox", "0 0 2000 100");
-      var pts = "M0,100";
-      for (var x = 0; x <= 2000; x += 20) {
-        var v = r[2];
-        r[1].forEach(function (c) { v += c[1] * Math.sin(2 * Math.PI * c[0] * x / 1000 + c[2]); });
-        pts += " L" + x + "," + v.toFixed(1);
-      }
-      sv.innerHTML = '<path d="' + pts + ' L2000,100z"/>';
-    });
 
     // ---------- journey log (inventory) ----------
     var items = [
@@ -388,16 +411,16 @@
       var svg = svgEl(null, "svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": "Commits per month: " + D.months.map(function (m, i) { return m.name + " " + vals[i]; }).join(", ") });
       var defs = svgEl(svg, "defs", {});
       var g = svgEl(defs, "linearGradient", { id: "heat", x1: "0", x2: "1" });
-      [["0", "#6b4a2b"], ["0.6", "#ff9a3c"], ["1", "#ffe9a3"]].forEach(function (st) { svgEl(g, "stop", { offset: st[0], "stop-color": st[1] }); });
+      [["0", "#175ecc"], ["0.55", "#7b61ff"], ["1", "#f07a2a"]].forEach(function (st) { svgEl(g, "stop", { offset: st[0], "stop-color": st[1] }); });
       var g2 = svgEl(defs, "linearGradient", { id: "fillg", x1: "0", x2: "0", y1: "0", y2: "1" });
-      svgEl(g2, "stop", { offset: "0", "stop-color": "#ffd27a", "stop-opacity": ".5" });
-      svgEl(g2, "stop", { offset: "1", "stop-color": "#ffd27a", "stop-opacity": "0" });
-      svgEl(svg, "line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "#5a4a36" });
+      svgEl(g2, "stop", { offset: "0", "stop-color": "#ffd22e", "stop-opacity": ".55" });
+      svgEl(g2, "stop", { offset: "1", "stop-color": "#ffd22e", "stop-opacity": "0" });
+      svgEl(svg, "line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "#cfcfc8" });
       var pts = vals.map(function (v, i) { return X(i) + "," + Y(v); });
       svgEl(svg, "polygon", { points: X(0) + "," + Y(0) + " " + pts.join(" ") + " " + X(11) + "," + Y(0), fill: "url(#fillg)", class: "area" });
       svgEl(svg, "polyline", { points: pts.join(" "), pathLength: 1, fill: "none", stroke: "url(#heat)", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round", class: "ln" });
       vals.forEach(function (v, i) {
-        svgEl(svg, "circle", { cx: X(i), cy: Y(v), r: 5, fill: v ? "#ffd27a" : "#6b5b50" });
+        svgEl(svg, "circle", { cx: X(i), cy: Y(v), r: 5, fill: v ? "#131313" : "#cfcfc8" });
         if (v) svgEl(svg, "text", { x: X(i), y: Y(v) - 10, "text-anchor": "middle" }).textContent = String(v);
         svgEl(svg, "text", { x: X(i), y: Hh - 8, "text-anchor": "middle" }).textContent = D.months[i].name.slice(0, 3);
       });
