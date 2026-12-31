@@ -122,6 +122,7 @@
         li.className += " lm";
       } else if (st.k === "fog") {
         li.className += " fog";
+        li.style.left = "50%"; // keep the fog label inside the screen, not on the winding trail
         li.style.height = (170 / H * 100).toFixed(3) + "%";
         pin = el("div", "pin");
         pin.appendChild(el("i")); pin.appendChild(el("i")); pin.appendChild(el("i"));
@@ -380,16 +381,14 @@
     }
     $("answer").textContent = summary();
 
-    // Endpoint and model from the official Gemini API docs (Interactions API, checked 2026-12-31).
-    var URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
-    var MODEL = "gemini-helium";
+    // Plain documented REST call: models/<model>:generateContent, headers Content-Type + x-goog-api-key only
+    // (any extra header makes Google's CORS preflight fail).
+    var MODEL = "gemini-2.5-flash";
+    var URL = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent";
 
     function pickText(r) {
-      if (r && typeof r.output_text === "string") return r.output_text;
       var out = [];
-      ((r && r.steps) || []).forEach(function (st) {
-        if (st.type === "model_output") (st.content || []).forEach(function (c) { if (c.type === "text") out.push(c.text); });
-      });
+      ((r && r.candidates && r.candidates[0] && r.candidates[0].content && r.candidates[0].content.parts) || []).forEach(function (p) { if (typeof p.text === "string") out.push(p.text); });
       return out.join("");
     }
 
@@ -403,17 +402,23 @@
         JSON.stringify(D) + "\n\nQUESTION: " + q;
       fetch(URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": k, "Api-Revision": "2026-05-20" },
-        body: JSON.stringify({ model: MODEL, input: prompt, store: false })
+        headers: { "Content-Type": "application/json", "x-goog-api-key": k },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       }).then(function (r) {
-        return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
       }).then(function (x) {
-        if (!x.ok) throw new Error((x.j && x.j.error && x.j.error.message) || "Request failed");
+        if (!x.ok) {
+          var m = (x.j && x.j.error && x.j.error.message) || "";
+          if (x.status === 400 || x.status === 401 || x.status === 403) m = "The API key was not accepted. Check the key and try again." + (m ? " (" + m.slice(0, 120) + ")" : "");
+          else if (x.status === 429) m = "Too many requests or quota used up. Wait a bit and try again.";
+          else m = m || "Request failed (HTTP " + x.status + ").";
+          throw new Error(m);
+        }
         var t = pickText(x.j);
         a.textContent = t || "Gemini returned no text.";
       }).catch(function (e) {
         a.className = "answer err";
-        a.textContent = "Could not reach Gemini: " + e.message + "\n\n" + summary();
+        a.textContent = "Gemini did not answer: " + e.message + "\n\n" + summary();
       }).then(function () { btn.disabled = false; });
     });
 

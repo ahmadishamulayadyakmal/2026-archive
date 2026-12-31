@@ -113,7 +113,7 @@ h1 span{display:block;font-style:italic;font-weight:400;color:var(--gold);font-s
 .fog i:nth-child(2){animation:drift 22s ease-in-out infinite alternate-reverse;left:15%;right:-15%}
 .fog i:nth-child(3){animation:drift 28s ease-in-out infinite alternate;left:-18%;right:18%}
 @keyframes drift{from{transform:translate3d(-8%,0,0)}to{transform:translate3d(8%,0,0)}}
-.fog p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:#0d1b2ecc;border:1px dashed #8aa0bd;border-radius:999px;padding:5px 12px;font-size:.76rem;color:#dce6f4;text-align:center;width:max-content;max-width:92%}
+.fog p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:#0d1b2ecc;border:1px dashed #8aa0bd;border-radius:14px;padding:5px 12px;font-size:.76rem;color:#dce6f4;text-align:center;width:max-content;max-width:100%;box-sizing:border-box;white-space:normal}
 
 /* traveller */
 .traveller{position:absolute;left:0;top:0;width:40px;height:56px;margin:-52px 0 0 -20px;z-index:3;pointer-events:none;will-change:transform}
@@ -148,6 +148,9 @@ h1 span{display:block;font-style:italic;font-weight:400;color:var(--gold);font-s
 .hb{background:#2a1f15;color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font:600 .88rem system-ui,sans-serif}
 .hb:hover{background:#3a2c1d}
 @media(min-width:700px){.card{left:auto;right:16px;bottom:70px;width:390px;max-height:60vh}.hudtxt{font-size:.92rem}}
+/* wide screens: dock the card as a low bar so the trail stays visible above it */
+@media(min-width:1000px){.card{left:0;right:0;margin:0 auto;width:min(880px,calc(100% - 32px));max-height:30vh;bottom:64px}}
+.stop.sign{z-index:4}
 
 /* log */
 section.wrap{padding-top:56px}
