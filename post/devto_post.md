@@ -1,7 +1,7 @@
-<!--
+﻿<!--
 REMAINING PLACEHOLDERS (fill before publishing):
-- [LIVE_URL]  deployed URL of the archive site (site/ folder, static)
-- [REPO_URL]  public repo URL for the archive project
+- https://archive-2026-lovat.vercel.app  deployed URL of the archive site (site/ folder, static)
+- https://github.com/ahmadishamulayadyakmal/2026-archive  public repo URL for the archive project
 - cover_image: add a cover image (suggest archive\site\screens\archive-1280.png, uploaded to DEV)
 - Gemini live call: archive\check\site_check.md did not exist when this was written, so the post says the call is untested. Update if a tester ran it.
 - Confirm "Build Your 2026 Archive" and the #newyearchallenge tag against the live challenge page; no prompt file was found in the folder.
@@ -33,8 +33,8 @@ I want to be honest about the shape of the year. January, February, June, July, 
 
 ## Demo
 
-- Live site: [LIVE_URL]
-- Code: [REPO_URL]
+- Live site: https://archive-2026-lovat.vercel.app
+- Code: https://github.com/ahmadishamulayadyakmal/2026-archive
 
 ## How I Built It
 
