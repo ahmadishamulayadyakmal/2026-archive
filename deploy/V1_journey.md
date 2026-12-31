@@ -61,3 +61,27 @@ Tests (headless Chrome via CDP; `deploy/v1_r2_test.mjs`, local `deploy/v1_r2_loc
 - Screenshots: `site/screens/r2-*.png`.
 
 Not tested: real phones, screen readers, Safari, Firefox; real GPU; how the walk looks to a human eye in motion (only measured numerically and in still frames); Gemini with a real key.
+
+## Round 3: anubi.io style
+Owner ask: follow the style of https://anubi.io/. Study notes: `deploy/V3_style_notes.md` (colours, fonts, grid, motion, what is and is not taken). Study material: `check/anubi/` (screenshots d_*.png at 1280, m_*.png at 390, computed styles `info_d.json`, `requests.txt`), script `deploy/anubi_probe.mjs`. Commit b652cc8.
+
+What changed:
+- **Look.** Dark night map is gone. Warm paper page (`#fcfcfa`), ink text, one blue, accents only as hand-drawn marks (blue loop, yellow stroke, orange curl, purple asterisks, drawn by me as SVG).
+- **Type.** Epilogue (big numbers and titles), Bricolage Grotesque (body), IBM Plex Mono (captions). All SIL OFL, local in `site/vendor/fonts/` with licence files (126 KB total). No Google CDN.
+- **Header.** Floating white pill with brand, links and a grey "Ask" pill with a round arrow chip that turns on hover. The trail controls (Prev / counter / Next) are a floating pill too.
+- **Hero.** Giant "2026" wordmark, tilted floating cards that show 9 real events (drift with scroll, bob slowly), self-drawing scribbles, words that slide up from a mask. On phones only 3 cards show.
+- **Trail.** Soft grey band with an ink dotted line, yellow highlighter plus orange line where the traveller has walked, hand-drawn marks off the trail, white landmark circles with a colour ring, white label pills, white month signs, mono captions, dashed fog labels. Traveller is flat-colour (blue coat, orange hat, yellow pack) with the same rigged walk and spring from round 2.
+- **Panels.** Card, stats, elevation chart and guide are rounded white panels with long soft shadows. Stats numbers are heavy Epilogue. Buttons are ink pills that turn blue on hover.
+- **Kept.** 28 landmarks, keyboard and visible focus, reduced motion (static, words and cards shown at once, 0 animations), Gemini round 1 fix, 320 px layout, no private paths (sources are short labels).
+- **Motion feel.** All easings are the same soft ease-out (`cubic-bezier(.22,1,.36,1)`), 0.5 to 1.4 s.
+- **Not done.** anubi.io uses WebGL curved image planes for its featured block. I did not copy that: no three.js, no shaders, no images. No custom cursor, no page transitions (single page). No third-party JS at all; JS is 29 KB raw.
+- Before/after screenshots: before `site/screens/journey-*.png` (round 1 night map, 1280/768/320) and `site/screens/r2-*.png`; after `site/screens/v3-{1280,768,320}-{hero,trail,card,log,guide}.png`. Reference: `check/anubi/d_0.png`, `m_0.png`.
+
+Tests (one headless Chrome at a time, Chrome closed after each run):
+- Local: `deploy/v1_test_r3_local.txt` ALL PASS (28 landmarks open cards, keyboard, 320/768/1280, reduced motion, 0 console errors). Round 1 fix test ALL PASS (signs on top, fog inside 22..298 px at 320, card docked low at 1280, no drive paths, bad key message). Motion test `deploy/v3_r2motion_local.txt` ALL PASS (320 px, CPU 4x, steady scroll: p95 25 ms, 1 frame over 33 ms).
+- Live: `deploy/cold_v3.txt` (cold_test x5, ALL OK), `deploy/v1_test_r3_live.txt`, `deploy/v3_fix_live.txt`, `deploy/v3_r2motion_live.txt`.
+- I removed `backdrop-filter` from the pills after the first run showed more slow frames at 1280 (12 frames over 20 ms in headless).
+
+Not tested: real phones, screen readers, Safari, Firefox, a real GPU, a real Gemini key. The look is my reading of anubi.io from screenshots and computed styles at one time. I did not check contrast with a tool (muted grey `#62625c` on `#fcfcfa` is about 6:1 by calculation, the lighter `#8a8a82` statement line is about 3.4:1 and is large text).
+
+Frame timing note (round 3): at 320 px with CPU 4x the live steady-scroll run was noisy: first run p50 20.9 ms, p95 45.9 ms (fail of my own p95 < 33 ms bar), rerun p50 16.8 ms, p95 29.3 ms, 10 of 258 frames over 33 ms. Round 2 measured p95 16.8 ms on the dark page, so this look is heavier on a throttled CPU. Both runs are in v3_r2motion_live.txt. Not optimised further.
