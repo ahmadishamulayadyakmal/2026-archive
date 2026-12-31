@@ -25,3 +25,14 @@ Live: https://archive-2026-lovat.vercel.app (commit 907079d, Vercel deploy serve
 - Real phones, screen readers, Safari and Firefox.
 - Gemini box with a real key.
 - Real GPU frame rate. No screen recording or GIF made.
+
+## Fix round 1 (after independent check `check/journey_check.md`)
+1. HIGH Gemini CORS: dropped the `Api-Revision` header and the Interactions endpoint. Now `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` with only `Content-Type` and `x-goog-api-key`. Proof: `curl.exe -X OPTIONS` with `Origin: https://archive-2026-lovat.vercel.app` and `Access-Control-Request-Headers: content-type,x-goog-api-key` returned HTTP 200 with `Access-Control-Allow-Origin` for that origin and `Access-Control-Allow-Headers: content-type,x-goog-api-key`. A POST with a bad key from the live page returns a readable message ("The API key was not accepted...") plus the pre-written summary. Errors 429 and others also map to short messages. The browser still logs one network line for the HTTP 400, which cannot be avoided.
+2. 320 px: month signs now sit above the traveller (`.stop.sign{z-index:4}`). Test checks all 14 signs are topmost at their centre.
+3. 320 px: fog labels are centred on the screen and wrap. All 6 are inside 34..286 px.
+4. 1280 px: from 1000 px wide the card is a low bar (max 30vh). Landmark and traveller stay above it (card top 539 of 800 px).
+5. `Source:` lines now show short labels such as "git log: alloy-alchemist". Changed in `data/archive.json`, `site/data.json`, `site/data.js` (script `deploy/clean_sources.mjs`). 0 drive paths left. Titles, dates and text are unchanged.
+
+Tests: `deploy/v1_fix_test.mjs` (local and live: `deploy/v1_fix_live.txt`, ALL PASS), `deploy/v1_test_fix1_local.txt`, `deploy/v1_test_fix1_live.txt`, `deploy/cold_v1_fix1.txt`. Screenshots: `site/screens/fix-*.png`.
+
+Still not tested: a real working Gemini key (model name `gemini-2.5-flash` not confirmed with a key; I could not read the models page), real phones, screen readers, Safari, Firefox.
