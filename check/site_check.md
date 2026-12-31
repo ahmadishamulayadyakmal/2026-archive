@@ -91,12 +91,12 @@ UNTESTED: real Gemini call, browser CORS acceptance by Google, real response sha
 ## Private info grep (site files: app.js, data.js, data.json, index.html, style.css)
 - Email regex: 0 hits. Phone regex: only ISO dates. Key/secret patterns (AIza, sk-, eyJ, sb_, token, Bearer, .env): 0 hits, except the intended `x-goog-api-key` header code.
 - `localStorage`: 0 hits in the code.
-- Local paths appear in every event "source" line, including `C:\Users\R9000P\Downloads\Draft Thesis...` (Windows user name) and `D:\Github\ahmadishamulayadyakmal.github.io` (repo name with the owner's full name). Not secret, but private-ish.
+- Local paths appear in every event "source" line, including a local thesis path (Windows user name, since removed) and `D:\Github\ahmadishamulayadyakmal.github.io` (repo name with the owner's full name). Not secret, but private-ish.
 
 ## Defects
 | # | Severity | Defect |
 |---|---|---|
-| 1 | Low | Windows user name `R9000P` and local drive paths are shown in event sources and sent to Google with each Gemini question. Consider showing short names (e.g. "thesis folder (file dates)"). |
+| 1 | Low | Windows user name and local drive paths are shown in event sources and sent to Google with each Gemini question. Consider showing short names (e.g. "thesis folder (file dates)"). |
 | 2 | Low | `/favicon.ico` 404 when served over http (console log error at 320 px run). Not seen on file://. |
 | 3 | Low | `site\screens\_shot.mjs` ships inside the site folder and contains local paths and the Chrome path. Remove from the deploy. |
 | 4 | Low | Three event details are not backed by SOURCES.md: "~18 MB" quenching video size; thesis folder "sorted into cited, new, unused and notes folders with an undo script"; "reference verification report written 2026-12-23". Likely true (from memory notes) but unlisted. |

@@ -1,6 +1,6 @@
-﻿(function () {
+(function () {
   "use strict";
-  var D = window.ARCHIVE;
+  function start(D) {
   var CATS = [["code", "Code"], ["research", "Research"], ["video", "Video"], ["language", "Language"], ["photo", "Photo"]];
   var COLORS = { code: "#ffb347", research: "#5ec8ff", video: "#ff6b6b", language: "#7ee08a", photo: "#c59bff" };
   var active = {};
@@ -182,4 +182,20 @@
       a.textContent = "Could not reach Gemini: " + e.message + "\n\n" + summary();
     }).then(function () { btn.disabled = false; });
   });
+  }
+
+  var st = document.getElementById("loadstate");
+  function fail(msg) {
+    if (st) { st.hidden = false; st.className = "note err"; st.textContent = msg; }
+  }
+  function go(D) {
+    try { start(D); if (st) st.hidden = true; } catch (e) { fail("The archive could not be drawn: " + e.message + ". Reload the page."); }
+  }
+  if (window.ARCHIVE) { go(window.ARCHIVE); }
+  else {
+    fetch("data.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(go).catch(function (e) { fail("The archive data failed to load (" + e.message + "). Check your connection and reload."); });
+  }
 })();

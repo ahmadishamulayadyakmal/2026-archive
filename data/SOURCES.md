@@ -19,7 +19,7 @@ Counts come from loading `assets/data/*.js` in Node: 73 lessons, 5,400 vocabular
 Dates are file modified times of `out\quenching.mp4` (2026-12-30), `out\final\fec.mp4`, `fec_reels.mp4` (2026-12-31 07:56) and `pixel_quench_reels.mp4` (2026-12-31 10:05). Four Remotion source folders: drylab, fec, pixel, quenching. No video lengths were measured.
 
 ## Thesis and macrosegregation
-- C:\Users\R9000P\Downloads\Draft Thesis: compile log says 115 pages; 492 PDFs under 04_Referensi; dates from file times (2026-12-22 to 2026-12-29).
+- thesis folder: compile log says 115 pages; 492 PDFs under 04_Referensi; dates from file times (2026-12-22 to 2026-12-29).
 - Solver history: git log of `Origin of Inclussion` (18 commits, 2026-11-11 to 2026-11-22).
 - D:\Antigravity\Macrosegregation Final holds a v19 3-D solver README. No run counts or results were extracted, because no reliable summary file was read.
 
