@@ -1,0 +1,76 @@
+﻿[320] base {"ev":28,"hidden":true,"hscroll":false,"signs":14,"fog":6,"anims":33,"docH":6416}
+PASS [320] 28 landmarks 
+PASS [320] loadstate hidden 
+PASS [320] no horizontal scroll 
+PASS [320] 6 fog patches 
+[320] landmark open {"opened":28,"uniqueTitles":28}
+PASS [320] all 28 open a card 
+[320] keyboard Enter {"open":true,"focusInCard":true}
+PASS [320] Enter opens card and focuses it 
+[320] keyboard Escape {"closed":true,"focusOnLm":true}
+PASS [320] Esc closes, focus back on landmark 
+[320] next/prev {"a":"Portfolio website repository started","b":"Personal branding website relaunched","c":"Portfolio website repository started","back":true,"diff":true}
+PASS [320] next/prev work 
+[320] frame timing during 4s scroll {"frames":680,"avgMs":5.87,"p95Ms":11.3,"maxMs":20.1,"over20ms":1,"longTasks":0}
+PASS [320] 0 console errors 
+[768] base {"ev":28,"hidden":true,"hscroll":false,"signs":14,"fog":6,"anims":33,"docH":8603}
+PASS [768] 28 landmarks 
+PASS [768] loadstate hidden 
+PASS [768] no horizontal scroll 
+PASS [768] 6 fog patches 
+[768] landmark open {"opened":28,"uniqueTitles":28}
+PASS [768] all 28 open a card 
+[768] keyboard Enter {"open":true,"focusInCard":true}
+PASS [768] Enter opens card and focuses it 
+[768] keyboard Escape {"closed":true,"focusOnLm":true}
+PASS [768] Esc closes, focus back on landmark 
+[768] next/prev {"a":"Portfolio website repository started","b":"Personal branding website relaunched","c":"Portfolio website repository started","back":true,"diff":true}
+PASS [768] next/prev work 
+[768] frame timing during 4s scroll {"frames":958,"avgMs":4.17,"p95Ms":4.3,"maxMs":4.5,"over20ms":0,"longTasks":0}
+PASS [768] 0 console errors 
+[1280] base {"ev":28,"hidden":true,"hscroll":false,"signs":14,"fog":6,"anims":33,"docH":10295}
+PASS [1280] 28 landmarks 
+PASS [1280] loadstate hidden 
+PASS [1280] no horizontal scroll 
+PASS [1280] 6 fog patches 
+[1280] landmark open {"opened":28,"uniqueTitles":28}
+PASS [1280] all 28 open a card 
+[1280] keyboard Enter {"open":true,"focusInCard":true}
+PASS [1280] Enter opens card and focuses it 
+[1280] keyboard Escape {"closed":true,"focusOnLm":true}
+PASS [1280] Esc closes, focus back on landmark 
+[1280] next/prev {"a":"Portfolio website repository started","b":"Personal branding website relaunched","c":"Portfolio website repository started","back":true,"diff":true}
+PASS [1280] next/prev work 
+[1280] frame timing during 4s scroll {"frames":958,"avgMs":4.17,"p95Ms":4.3,"maxMs":4.6,"over20ms":0,"longTasks":0}
+PASS [1280] 0 console errors 
+[reduced-320] base {"ev":28,"hidden":true,"hscroll":false,"signs":14,"fog":6,"anims":0,"docH":6416}
+PASS [reduced-320] 28 landmarks 
+PASS [reduced-320] loadstate hidden 
+PASS [reduced-320] no horizontal scroll 
+PASS [reduced-320] 6 fog patches 
+PASS [reduced-320] no running animations count=0
+[reduced-320] landmark open {"opened":28,"uniqueTitles":28}
+PASS [reduced-320] all 28 open a card 
+[reduced-320] keyboard Enter {"open":true,"focusInCard":true}
+PASS [reduced-320] Enter opens card and focuses it 
+[reduced-320] keyboard Escape {"closed":true,"focusOnLm":true}
+PASS [reduced-320] Esc closes, focus back on landmark 
+[reduced-320] next/prev {"a":"Directory web app built in one day","b":"Portfolio gets a continuous casting research section","c":"Directory web app built in one day","back":true,"diff":true}
+PASS [reduced-320] next/prev work 
+PASS [reduced-320] 0 console errors 
+[reduced-1280] base {"ev":28,"hidden":true,"hscroll":false,"signs":14,"fog":6,"anims":0,"docH":10295}
+PASS [reduced-1280] 28 landmarks 
+PASS [reduced-1280] loadstate hidden 
+PASS [reduced-1280] no horizontal scroll 
+PASS [reduced-1280] 6 fog patches 
+PASS [reduced-1280] no running animations count=0
+[reduced-1280] landmark open {"opened":28,"uniqueTitles":28}
+PASS [reduced-1280] all 28 open a card 
+[reduced-1280] keyboard Enter {"open":true,"focusInCard":true}
+PASS [reduced-1280] Enter opens card and focuses it 
+[reduced-1280] keyboard Escape {"closed":true,"focusOnLm":true}
+PASS [reduced-1280] Esc closes, focus back on landmark 
+[reduced-1280] next/prev {"a":"Directory web app built in one day","b":"Portfolio gets a continuous casting research section","c":"Directory web app built in one day","back":true,"diff":true}
+PASS [reduced-1280] next/prev work 
+PASS [reduced-1280] 0 console errors 
+ALL PASS
