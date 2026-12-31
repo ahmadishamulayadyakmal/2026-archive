@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My 2026 Archive: a year as a trail</title>
-<meta name="description" content="A year of code, research, video, language and photo work drawn as a walkable trail, built only from git logs and file dates.">
+<title>My 2026 Archive: a year in progress</title>
+<meta name="description" content="A year of code, research, video, language and photo work shown month by month, built only from git logs and file dates.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%278%27 fill=%27%23ffd22e%27/%3E%3C/svg%3E">
 <link rel="preload" href="vendor/fonts/epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#trail">Skip to the trail</a>
+<a class="skip" href="#year">Skip to the year</a>
+<div class="topline" id="topline" aria-hidden="true"><i id="topfill"></i></div>
 
 <header class="top">
   <nav class="pill" aria-label="Sections">
-    <a class="brand" href="#top" aria-label="2026 Archive, top of page"><span class="logo" aria-hidden="true"></span><span><b>Archive</b><small>A year as a trail</small></span></a>
-    <span class="links"><a href="#trail">Trail</a><a href="#log">Log</a><a href="#guide">Guide</a></span>
+    <a class="brand" href="#top" aria-label="2026 Archive, top of page"><span class="logo" aria-hidden="true"></span><span><b>Archive</b><small>A year in progress</small></span></a>
+    <span class="links"><a href="#year">Year</a><a href="#numbers">Numbers</a><a href="#guide">Guide</a></span>
     <a class="cta" href="#guide">Ask <i aria-hidden="true">&#8599;</i></a>
   </nav>
 </header>
@@ -31,63 +32,42 @@
     <g class="ast purple small"><path d="M770 470v26M757 483h26M761 474l18 18M779 474l-18 18"/></g>
   </svg>
   <div class="heroin">
-    <h1><span class="big">2026</span><span class="small">My Archive, a year as a trail</span></h1>
-    <p class="tag">1 January to 31 December 2026. Every landmark is a real event from git logs and file dates.</p>
-    <a class="btn go" href="#trail">Start walking <i aria-hidden="true">&#8595;</i></a>
+    <h1><span class="big">2026</span><span class="small">My Archive, a year in progress</span></h1>
+    <p class="tag">1 January to 31 December 2026. Every card is a real event from git logs and file dates.</p>
+    <a class="btn go" href="#year">See the year <i aria-hidden="true">&#8595;</i></a>
   </div>
-  <p class="statement"><span>Twelve regions.</span> <span class="dim">Where nothing verified happened, the map stays foggy on purpose.</span></p>
+  <p class="statement"><span>Twelve months.</span> <span class="dim">Where nothing verified happened, the month stays quiet on purpose.</span></p>
 </section>
 
 <main>
   <p class="note statebar" id="loadstate" role="status">Loading the archive...</p>
 
-  <section id="trail" aria-labelledby="h-trail">
-    <div class="trailhead">
-      <div class="headrow"><h2 id="h-trail" class="rv">The trail</h2><a class="mono more" href="#log">Journey log <i aria-hidden="true">&#8600;</i></a></div>
-      <p class="hint">Scroll to walk. Tap a landmark to open it. Keyboard: Tab, then Enter.</p>
-      <div class="filters" role="group" aria-label="Show landmark types" id="filters"></div>
+  <section id="year" aria-labelledby="h-year">
+    <div class="yearhead">
+      <div class="headrow"><h2 id="h-year" class="rv">The year, month by month</h2><a class="mono more" href="#numbers">Numbers <i aria-hidden="true">&#8600;</i></a></div>
+      <p class="hint">Scroll to move through the year. Select a card to read it. Keyboard: Tab, then Enter.</p>
+      <div class="filters" role="group" aria-label="Show event types" id="filters"></div>
       <p class="note mono" id="count" role="status" aria-live="polite"></p>
     </div>
-    <div class="map" id="map">
-      <svg class="mapsvg" id="mapsvg" aria-hidden="true" focusable="false"></svg>
-      <div class="walkedwrap" id="walkedwrap" aria-hidden="true"></div>
-      <ol class="stops" id="stops"></ol>
-      <div class="traveller" id="traveller" aria-hidden="true">
-        <svg viewBox="0 0 40 60" width="50" height="75">
-          <ellipse class="shadow" cx="20" cy="55" rx="9" ry="2"/>
-          <g id="tvBA" class="limb arm bk"><path d="M20 22v7"/><g id="tvBF"><path d="M20 29v6"/></g></g>
-          <g id="tvBL" class="limb leg bk"><path d="M20 36v9"/><g id="tvBS"><path d="M20 45v8M20 53h4"/></g></g>
-          <g id="tvT"><g class="breath">
-            <path class="pack" d="M11 21h8v14h-8z"/>
-            <path class="body" d="M16 20h9l1 17H15z"/>
-            <circle class="head" cx="21" cy="13" r="6"/>
-            <path class="hat" d="M13.5 11.5h17l-4-7.5h-9z"/>
-          </g></g>
-          <g id="tvFL" class="limb leg"><path d="M20 36v9"/><g id="tvFS"><path d="M20 45v8M20 53h4"/></g></g>
-          <g id="tvFA" class="limb arm"><path d="M20 22v7"/><g id="tvFF"><path d="M20 29v6"/><path class="staff" d="M21 18v38"/><circle class="lamp" cx="21" cy="16" r="2.6"/></g></g>
-        </svg>
-      </div>
-    </div>
+    <div class="months" id="months"></div>
   </section>
 
-  <section id="log" class="wrap" aria-labelledby="h-log">
-    <div class="headrow"><h2 id="h-log" class="rv">Journey log</h2></div>
-    <p class="hint">What the traveller carried at the end of 2026. All numbers come from the same data file as the trail.</p>
+  <section id="numbers" class="wrap" aria-labelledby="h-log">
+    <div class="headrow"><h2 id="h-log" class="rv">The numbers</h2></div>
+    <p class="hint">Totals for 2026. All numbers come from the same data file as the cards.</p>
     <ul class="inv" id="stats" aria-label="Year totals"></ul>
-    <h3 class="sub3 rv">Elevation profile</h3>
-    <p class="hint">Git commits per month. A month with no commits found sits on the valley floor.</p>
+    <h3 class="sub3 rv">Commits per month</h3>
+    <p class="hint">A month with no commits found sits on the baseline.</p>
     <div class="curve" id="curve"></div>
   </section>
 
   <section id="guide" class="wrap" aria-labelledby="h-ask">
-    <div class="headrow"><h2 id="h-ask" class="rv">Ask the guide (Gemini)</h2></div>
+    <div class="headrow"><h2 id="h-ask" class="rv">Ask my 2026 (Gemini)</h2></div>
     <div class="guide">
-      <svg class="npc" viewBox="0 0 90 120" width="90" height="120" aria-hidden="true" focusable="false">
-        <path class="cloak" d="M45 22 78 112H12z"/>
-        <circle class="face" cx="45" cy="30" r="13"/>
-        <path class="hood" d="M30 32c0-18 30-18 30 0-6-6-24-6-30 0z"/>
-        <path class="stick" d="M72 40v76"/>
-        <g class="lantern"><circle class="glow" cx="72" cy="38" r="12"/><rect x="67" y="32" width="10" height="13" rx="2"/></g>
+      <svg class="npc" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="60" r="46" fill="#ffd22e"/>
+        <path d="M60 22v76M22 60h76M33 33l54 54M87 33 33 87" stroke="#131313" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="60" r="15" fill="#fcfcfa"/>
       </svg>
       <div class="ask bubble">
         <p class="note">Paste your own Gemini API key to ask questions. The key stays in this tab (sessionStorage) and goes only to Google. Only the archive data is sent as context. No key? Read the summary below.</p>
@@ -104,22 +84,26 @@
 
 <footer><div class="wrap">
   <p id="note"></p>
-  <p>Photos: only a file count is shown. No photo, phone number, email or key is in this site.</p>
+  <p>Photos: only a file count is shown. No photo of people, phone number, email or key is in this site.</p>
+  <p id="credits">Images: screenshots and charts from my own projects (HaoYu, Alloy Alchemist, ML and macrosegregation figures, video frames), plus illustrations drawn for this site as SVG. No outside photos. Fonts: Epilogue, Bricolage Grotesque and IBM Plex Mono (SIL Open Font License). Style inspired by anubi.io; nothing copied.</p>
 </div></footer>
 
 <aside class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="c-title" hidden>
-  <button class="x" id="c-close" type="button" aria-label="Close landmark">Close</button>
-  <p class="c-kind" id="c-kind"></p>
-  <h3 id="c-title" tabindex="-1"></h3>
-  <p class="c-date" id="c-date"></p>
-  <p id="c-text"></p>
-  <p class="src" id="c-src"></p>
+  <button class="x" id="c-close" type="button" aria-label="Close event">Close</button>
+  <div class="c-media" id="c-media"></div>
+  <div class="c-body">
+    <p class="c-kind" id="c-kind"></p>
+    <h3 id="c-title" tabindex="-1"></h3>
+    <p class="c-date" id="c-date"></p>
+    <p id="c-text"></p>
+    <p class="src" id="c-src"></p>
+  </div>
 </aside>
 
-<div class="hud" id="hud" role="group" aria-label="Trail controls">
-  <button class="hb" id="prev" type="button" aria-label="Previous landmark">&#8592; Prev</button>
-  <p class="hudtxt" id="hudtxt" aria-live="off">Trailhead</p>
-  <button class="hb" id="next" type="button" aria-label="Next landmark">Next &#8594;</button>
+<div class="hud" id="hud" role="group" aria-label="Month controls">
+  <button class="hb" id="prev" type="button" aria-label="Previous month">&#8592; Prev</button>
+  <div class="hudmid"><p class="hudtxt" id="hudtxt" aria-live="off">January</p><div class="segs" id="segs" aria-hidden="true"></div></div>
+  <button class="hb" id="next" type="button" aria-label="Next month">Next &#8594;</button>
 </div>
 
 <script src="data.js"></script>
