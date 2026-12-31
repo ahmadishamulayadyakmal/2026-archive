@@ -123,3 +123,12 @@ Commit 5a5b3f5. Before the fixes live `/screens/_shot.mjs` returned 200 with loc
 - **D-10.** Count-ups now start at 0 before they run (no 119, 0, 119 flash). With reduced motion or a keyboard focus jump the final number shows at once.
 - **Tests.** I force `prefers-reduced-motion: no-preference` in my motion runs (`v4_test.mjs`), and also run the reduced mode on purpose (0 animations). Local `deploy/v4_test_local.txt` ALL PASS; live `deploy/v4_test_live.txt` and `deploy/cold_v5.txt` below. One Chrome at a time, free memory 10 to 13 GB.
 - Not tested: real phones, screen readers, Safari, Firefox, a real Gemini key, EXIF of the webp files.
+
+## Round 6: longer stories (2026-12-31)
+- Owner request: the material in every section was too short. Each of the 28 events now has a 173-246 word first-person story in 5 headed parts (what, why, how, result, lessons) and 3-5 key-number chips. Each active month has a 74-101 word intro. Quiet months keep a short honest note; no event was invented.
+- Sources per event: deploy/STORIES.md. Text source: deploy/_src/*.json; merge script deploy/build_stories.mjs writes data/archive.json, site/data.json, site/data.js (kept in sync).
+- Fix: the dashboards event said four repositories; sources show five. 	ext corrected.
+- UI: the closed card is unchanged (picture, date, title). The opened panel is a reading panel: picture, short summary, chips, story with small headings, 16 px text, line height 1.72, column up to 62 characters, scrolls inside, source line at the end. At 1280 px it is a two-column dialog; at 768 px a side panel; at 320 px a bottom sheet. Focus moves to the title, Esc closes and returns focus.
+- Gemini box kept. Its context is the whole data file, so it now includes all stories (53 KB of JSON); the prompt says so.
+- Tests: deploy/v6_test.mjs (local 6_test_local.txt, live 6_test_live.txt), screenshots in deploy/screens_r6/ (outside site/). Reduced motion forced both ways.
+- Not tested: real Gemini key, real phones, screen readers, Safari, Firefox. The Numbers section still counts 4 MP4 files; more videos exist now.

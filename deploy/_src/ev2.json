@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Results chapter, figures and verification notes written",
+    "chips": [["Commits", "15"], ["Results chapter", "9 sections"], ["Figures and tables", "51"], ["Literature values", "19"]],
+    "story": [
+      {"h": "What it was", "p": "On 18 November I turned my simulation results into a ready-to-use results chapter, wrote a verification plan based on published papers, and built a figure package in journal style."},
+      {"h": "Why it mattered", "p": "I had no plant data for this project, so I could not check the model against measurements. The honest alternative was to test the mechanism against numbers that other researchers have published."},
+      {"h": "How I did it", "p": "The chapter has 9 sections, 5 tables and 12 numbered figures, built from existing results with no new numbers. The verification used 19 published values with their DOIs. Three tests passed: particle scale at 0.37 to 0.49 times the reference, mass of particles of 50 micrometres or more at 1.00 to 1.07 times, and a size ceiling of 34.8 micrometres. The position test failed. My diagnosis was that the solver captured particles where they sat, without any pushing physics. The figure package has 51 items (23 pre-simulation figures, 4 for electromagnetic stirring, 13 result figures, 2 appendix figures and 9 tables), in print widths of 84, 112 and 131 mm."},
+      {"h": "The result", "p": "An audit that day also showed that two pairs of cases (C0 with F1, and M1 with MF1) were identical up to 6.6 m, because a flow field was borrowed. I wrote that into the notes instead of hiding it."},
+      {"h": "What I learned and what came next", "p": "A failed test is useful, because it told me what physics was missing. I then tried a pushing model, which I withdrew three days later."}
+    ]
+  },
+  {
+    "title": "Collision and interface model integrated",
+    "chips": [["Artefacts", "52"], ["Local PDAS range", "195 to 859 um"], ["Commits 21 to 22 Nov", "4"]],
+    "story": [
+      {"h": "What it was", "p": "On 22 November the final package of the inclusion project received the I31 collision and interface model, and the manuscript got a full discussion section."},
+      {"h": "Why it mattered", "p": "Inclusions meet each other and the solidifying front. A model that ignores both cannot say how large the particles get or where they stay."},
+      {"h": "How I did it", "p": "On 21 November I withdrew my earlier pushing model (I28). I replaced it with a capture rule based on published work: a particle smaller than the local dendrite arm spacing is trapped when it touches the front, and a larger one follows a dynamic criterion and may return to the liquid. The local spacing ranges from 195 to 859 micrometres. I reran four particle cases and an ablation test. On 22 November I added the discussion, a one-page synthesis of the corrected results, and the I31 collision model, with a check that the zero-collision case matches the earlier run bit for bit. The package was regenerated with 52 items, and its structure check reported no problems."},
+      {"h": "The result", "p": "The final package contains the solver, the verification, the figures and a manuscript in the Springer Nature journal template."},
+      {"h": "What I learned and what came next", "p": "Withdrawing my own model was hard but right, because the published rule was better supported. The results remain model results without plant validation."}
+    ]
+  },
+  {
+    "title": "Metallurgy Project started",
+    "chips": [["Commits by 27 Nov", "16"], ["Planned case repos", "12"], ["First steps", "W01 to W04"]],
+    "story": [
+      {"h": "What it was", "p": "On 24 November I started a planning repository for a computational metallurgy portfolio. By 27 November it had 16 commits."},
+      {"h": "Why it mattered", "p": "I wanted my learning to add up to something that a reader can follow, instead of a pile of unrelated notebooks. The README describes twelve self-contained case studies along an integrated computational materials engineering workflow, using only open data."},
+      {"h": "How I did it", "p": "The first four commits were small steps named W01 to W04: a repository skeleton, a reproducible environment, and skeletons for two helper libraries called libthermo and metalkit. Then I restructured the workspace into twelve future GitHub repositories, added a plan for a second year, and rewrote the portfolio around real industrial cases."},
+      {"h": "The result", "p": "The root repository was prepared for publication. Its README lists the 12 cases, from reproducible steel models and data quality to solidification solvers, defect detection and a final evidence audit."},
+      {"h": "What I learned and what came next", "p": "A plan is only honest if its status column is honest. At that time only two cases were marked completed and the others were planned. The case repositories were published the next day."}
+    ]
+  },
+  {
+    "title": "Twelve case repositories published",
+    "chips": [["Repositories", "12"], ["Completed cases", "2"], ["Rules in data gate", "64"], ["Records checked", "37,293"]],
+    "story": [
+      {"h": "What it was", "p": "On 25 November the twelve case repositories of the portfolio were first imported to GitHub, each as a self-contained project."},
+      {"h": "Why it mattered", "p": "Industrial and academic models often cannot be reproduced, leak data between training and test sets, or hide their uncertainty. The portfolio tries to do the opposite, and it uses open datasets only."},
+      {"h": "How I did it", "p": "I standardised one skeleton for all twelve repositories, wrote a case dossier for each, and renamed them with names that say what problem they solve. The cases cover steel models, data quality, solidification, alloy screening, soft sensors, defect segmentation, macrosegregation CFD, phase-field grain growth, laser powder bed fusion, quench distortion, hydrogen fatigue and an evidence audit."},
+      {"h": "The result", "p": "Case 1 reports 0.8185 accuracy and 0.8319 macro F1 on a steel plate fault set, and a mean absolute error of 77.47 MPa on a steel strength benchmark, with 90 percent prediction intervals that covered 90.42 percent of cases. Case 2, a data quality gate, applies 64 rules to 37,293 records from three open databases, and lifted one classifier from 0.7474 to 0.7856 accuracy."},
+      {"h": "What I learned and what came next", "p": "On the first days only these two cases were marked completed. The README says the other ten were planned, and I kept that status visible instead of rounding it up."}
+    ]
+  },
+  {
+    "title": "Alloy Alchemist started",
+    "chips": [["Commits by 16 Dec", "21"], ["Started", "25 Nov"], ["Challenge", "Kiroween 2026"], ["Tests", "101"]],
+    "story": [
+      {"h": "What it was", "p": "Alloy Alchemist is a web app where sliders set a steel composition, and the app shows the predicted microstructure, a hardness band and a heat treatment suggestion. I first committed it on 25 November for the Kiroween 2026 challenge, in the Frankenstein category."},
+      {"h": "Why it mattered", "p": "I wanted to stitch 1960s metallurgy equations to a modern interface, so that a student can feel how carbon and alloying elements change a steel."},
+      {"h": "How I did it", "p": "Every number comes from a named empirical equation: the IIW carbon equivalent and the Andrews 1965 equations for Ms and Ac3. The first day gave a warm light theme and a motion system. On 30 November I fixed clamped temperatures in the engine, added applicability checks and named sources, and built animated numbers and a Voronoi microstructure picture. I also added Kiro hooks and specs, CI and a Vercel configuration."},
+      {"h": "The result", "p": "By 16 December the repository had 21 commits and a test suite of 101 tests. The README links a live demo on Vercel."},
+      {"h": "What I learned and what came next", "p": "I decided early not to invent formulas. All results are educational estimates, and the README lists the limits. Compare mode, design briefs and an MCP server followed on 2 December."}
+    ]
+  },
+  {
+    "title": "SteelTutor built for #BuildHybridAI 2026",
+    "chips": [["Topics", "12"], ["Simulations", "12"], ["Calculator checks", "8"], ["Deadline", "30 Nov"]],
+    "story": [
+      {"h": "What it was", "p": "SteelTutor is a Chrome web app that teaches metallurgy with a hybrid AI design. Gemini Nano runs on the device for simple explanations, and cloud Gemini answers deeper questions, both through Firebase AI Logic. I made the first commit on 27 November."},
+      {"h": "Why it mattered", "p": "I had a series of metallurgy topics and wanted people to learn them by doing. The submission deadline in the README was 30 November, 14:00 Pacific time."},
+      {"h": "How I did it", "p": "On the first day I moved the app to current Gemini models, added App Check and a Firebase Hosting config, wrote a demo video script, and removed personal details from the public repository. On 30 November I added the 12 topics, with quizzes, calculators, simulations and progress tracking. Each topic has a hands-on lab with a discovery challenge. Learners earn XP: 10 for a visited topic, 25 for a solved lab and 15 for a correct quiz answer."},
+      {"h": "The result", "p": "A pull request marked ready for submission was merged on 30 November. The calculators (carbon equivalent, Ms and Ac3) are deterministic and have 8 checks. Without a Firebase config the app runs in a demo mode that never fakes a live AI result."},
+      {"h": "What I learned and what came next", "p": "A hybrid design needs honest labels, so the app always says where an answer ran. I did not verify the final submission status from the files, so I do not claim one."}
+    ]
+  },
+  {
+    "title": "Steel yield strength and rebar corrosion ML repos",
+    "chips": [["Yield R2, random split", "0.801"], ["Yield R2, grouped by paper", "0.374"], ["Rebar R2, grouped by study", "0.547"]],
+    "story": [
+      {"h": "What it was", "p": "On 29 November I started two machine-learning repositories that look at the two ends of a steel's life. One predicts the yield strength of steel from its composition. The other predicts the residual yield strength of corroded reinforcing bars."},
+      {"h": "Why it mattered", "p": "A model that looks great on a random split can fail on a new paper or a new laboratory. I wanted to measure that gap instead of reporting only the flattering number."},
+      {"h": "How I did it", "p": "The first repository uses 312 rows of a public steel benchmark and 12,308 clean rows from a research preprint dataset. The second uses open corrosion data. Both run as notebooks that open in Colab or Kaggle. I compared a random 80/20 split with a split grouped by paper or study, and with leave-one-family-out."},
+      {"h": "The result", "p": "For yield strength, R2 is 0.801 on a random split but 0.374 when whole papers are held out, with an RMSE of 321 MPa. For corroded bars, R2 is 0.923 on a random split and 0.547 grouped by study, with an RMSE of 81.4 MPa. The top features were carbon, carbon equivalent, titanium and chromium for steel, and residual area ratio, mass loss and exposure time for bars."},
+      {"h": "What I learned and what came next", "p": "The gap is the finding. For bars, tuning did not beat the untuned model on the honest metric, and I reported that. Physics features and audit fixes came on 1 and 2 December."}
+    ]
+  }
+]

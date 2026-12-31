@@ -92,11 +92,13 @@
 <aside class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="c-title" hidden>
   <button class="x" id="c-close" type="button" aria-label="Close event">Close</button>
   <div class="c-media" id="c-media"></div>
-  <div class="c-body">
+  <div class="c-body" id="c-body">
     <p class="c-kind" id="c-kind"></p>
     <h3 id="c-title" tabindex="-1"></h3>
     <p class="c-date" id="c-date"></p>
-    <p id="c-text"></p>
+    <p id="c-text" class="c-lede"></p>
+    <ul class="c-chips" id="c-chips" aria-label="Key numbers"></ul>
+    <div class="c-story" id="c-story"></div>
     <p class="src" id="c-src"></p>
   </div>
 </aside>

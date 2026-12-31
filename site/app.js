@@ -138,6 +138,7 @@
       var bar = el("div", "mbar"); bar.setAttribute("aria-hidden", "true");
       var fill = el("i"); fill.style.setProperty("--f", (c / maxC).toFixed(3));
       bar.appendChild(fill); sec.appendChild(bar);
+      if (m.intro) sec.appendChild(el("p", "mintro", m.intro));
       if (!m.events.length) {
         sec.appendChild(el("p", "qtext", c ? c + " commits, but no verified event." : "Quiet month. No verified event, no commits found."));
       } else {
@@ -231,8 +232,14 @@
       $("c-title").textContent = e.title;
       $("c-date").textContent = e.date;
       $("c-text").textContent = e.text;
+      var chips = $("c-chips"); chips.textContent = "";
+      (e.chips || []).forEach(function (c) { var li = el("li"); li.appendChild(el("b", null, c[1])); li.appendChild(el("span", null, c[0])); chips.appendChild(li); });
+      chips.hidden = !(e.chips && e.chips.length);
+      var story = $("c-story"); story.textContent = "";
+      (e.story || []).forEach(function (s) { story.appendChild(el("h4", null, s.h)); story.appendChild(el("p", null, s.p)); });
       $("c-src").textContent = "Source: " + e.source;
       card.hidden = false;
+      card.scrollTop = 0; $("c-body").scrollTop = 0;
       if (focus) $("c-title").focus({ preventScroll: true });
     }
     function closeCard() {
@@ -394,7 +401,7 @@
       if (!k) { a.className = "answer"; a.textContent = "No API key, so no AI answer.\n\n" + summary(); return; }
       try { sessionStorage.setItem("gk", k); } catch (e) { /* ignore */ }
       btn.disabled = true; a.className = "answer"; a.textContent = "Asking Gemini...";
-      var prompt = "You answer questions about one person's 2026 archive. Use ONLY the JSON below. If the answer is not in it, say so. Do not invent events or numbers. Keep answers short.\n\nARCHIVE JSON:\n" +
+      var prompt = "You answer questions about one person's 2026 archive. Use ONLY the JSON below. Each month has an intro, and each event has a short text, key numbers (chips) and a longer story with the details (what, why, how, result, lessons). If the answer is not in it, say so. Do not invent events or numbers. Keep answers short.\n\nARCHIVE JSON:\n" +
         JSON.stringify(D) + "\n\nQUESTION: " + q;
       fetch(URL, {
         method: "POST",

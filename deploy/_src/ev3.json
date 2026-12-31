@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Steel microstructure and energy models",
+    "chips": [["Micrographs", "961"], ["Test accuracy", "0.834"], ["Grouped macro-F1", "0.630"], ["Energy RMSE", "8.36 kWh"]],
+    "story": [
+      {"h": "What it was", "p": "On 1 December I started two models: a classifier for steel microstructure images, and a forecast of a steel plant's electricity use. On 21 December I added a U-Net segmentation model to the microstructure project."},
+      {"h": "Why it mattered", "p": "A metallurgist who looks at an electron micrograph first asks which microconstituent it is. A load forecast helps plan heavy loads a day ahead instead of reacting to them."},
+      {"h": "How I did it", "p": "The classifier uses 961 micrographs of one ultrahigh-carbon steel in 7 classes. I fine-tuned a ResNet18 for 12 epochs on a Colab T4 GPU with class weights. The energy model forecasts 15-minute usage for a plant in South Korea from 35,040 rows. It is trained on January to October 2018 and tested once on November and December."},
+      {"h": "The result", "p": "The classifier reaches 0.834 accuracy and 0.769 macro F1 on a test set of 145 images, while the best pixel baseline reached 0.637. When whole annealing conditions are held out, macro F1 drops to 0.630. For energy, the baseline model gets an RMSE of 8.36 kWh, against 20.14 for a naive hour-of-week mean."},
+      {"h": "What I learned and what came next", "p": "A tuned XGBoost (8.52) did not beat the simple baseline, so I named the baseline the final model. Audit fixes for both repositories followed on 2 December."}
+    ]
+  },
+  {
+    "title": "Steel industry data dashboards",
+    "chips": [["Repositories", "5"], ["China crude steel 2025", "960.8 Mt"], ["Nickel smelter map", "24 sites"], ["Refresh", "3 Dec"]],
+    "story": [
+      {"h": "What it was", "p": "On 2 December I started five data repositories about the steel and nickel industries: a China steel overview, Indonesian nickel downstream, an Indonesian mining and smelter map, a steel demand forecast and a circular carbon study. Each got a data refresh on 3 December."},
+      {"h": "Why it mattered", "p": "I wanted to understand the industry that my metallurgy work sits in, with numbers that I can source."},
+      {"h": "How I did it", "p": "I used published sources such as worldsteel, China customs data, USGS and the BIR recycling report, and recorded the year of every figure. The refresh on 3 December pulled in 2025 trade data, the 2026 year to date, the USGS Minerals Yearbook 2024 and the half-year 2026 recycling update."},
+      {"h": "The result", "p": "The numbers say that China made 960.8 million tonnes of crude steel in 2025, 52.0 percent of the world. Indonesia mined 2.31 million tonnes of nickel in 2024. The smelter map shows 24 facilities after one correction. China's apparent steel use was 796.0 million tonnes in 2025."},
+      {"h": "What I learned and what came next", "p": "Each repository carries a refresh check and a schedule note, because these numbers get old. Three days later I built a hub that compares them with each other."}
+    ]
+  },
+  {
+    "title": "Metallurgy Insight Hub created",
+    "chips": [["Repositories joined", "9"], ["Comparisons", "60"], ["Agree", "32"], ["Need a decision", "17"], ["Coverage gaps", "11"]],
+    "story": [
+      {"h": "What it was", "p": "On 5 December I created the Metallurgy Insight Hub, one dashboard that links nine business-insight repositories on the metallurgy industry and checks whether the numbers they share agree."},
+      {"h": "Why it mattered", "p": "Nine repositories can contradict each other without anyone noticing. The question the hub exists for is simple: can I quote this number?"},
+      {"h": "How I did it", "p": "The first version joined the nine repositories with a shared data layer and a consistency checker that runs 60 comparisons. On 8 December I redesigned the page around the quoting question. The old page was nine dense text cards, two raw tables and a 367-line report. The new one has five summary tiles, headline cards that can be filtered and searched, a table of shared numbers with a verdict per row, and expandable findings sorted by severity. It is mobile-first, and text contrast is at least 4.5 to 1."},
+      {"h": "The result", "p": "Of the 60 comparisons, 32 agree, 17 need a decision and 11 are coverage gaps. The README says the hub was built locally and nothing was pushed from it."},
+      {"h": "What I learned and what came next", "p": "A check that finds disagreements is more useful than a page that only shows numbers. The 17 open decisions are the to-do list for the nine repositories."}
+    ]
+  },
+  {
+    "title": "Investment dashboard",
+    "chips": [["Commits", "4"], ["Day", "12 Dec"], ["Framework", "Next.js 16"], ["Fetch limit", "8 s"], ["Cache", "15 s"]],
+    "story": [
+      {"h": "What it was", "p": "On 12 December I built a web dashboard to follow my own investment portfolio in real time. It covers digital gold, Indonesian stocks, Bitcoin and two currencies."},
+      {"h": "Why it mattered", "p": "I wanted to see total value, profit and allocation in one place. Two of the platforms I use have no public API for balances, so amounts are typed in by hand, and only market prices are fetched automatically."},
+      {"h": "How I did it", "p": "It runs on Next.js 16 with Firebase for login and the database, and a Vercel cron job. Every price has a fallback source. Each fetch is limited to 8 seconds and cached for 15 seconds on the server. If one source fails, the asset falls back to its cost value, so the total does not collapse. There are price alerts through browser and Telegram notifications, an allocation view with rebalancing hints, CSV export and a privacy mode that hides amounts."},
+      {"h": "The result", "p": "Four commits that day took it from the Create Next App starter to price fallbacks, database rules, cron alerts and verification, with deploy notes."},
+      {"h": "What I learned and what came next", "p": "Designing for failure mattered more than the charts. I do not show any amounts here, on purpose."}
+    ]
+  },
+  {
+    "title": "Alloy Alchemist README finished",
+    "chips": [["Presets", "12"], ["Tests", "101 in 6 files"], ["MCP tools", "3"], ["Last commit", "16 Dec"]],
+    "story": [
+      {"h": "What it was", "p": "The last Alloy Alchemist commit, on 16 December, rewrote the README in clear English: a demo, screenshots, how to run it, sources, limits and tests."},
+      {"h": "Why it mattered", "p": "A project that nobody can understand is not finished. The README is what a reviewer reads first."},
+      {"h": "How I did it", "p": "The app by then had 12 presets, a compare mode with a plain reason for each row, three design briefs, a one-page print report, a share link that stores the composition in the URL, and a quench replay that is clearly not a real cooling curve. It warns that the carbon equivalent does not apply to austenitic stainless steel. A small MCP server offers three tools: analyze steel, list presets and explain source. A demo walkthrough shows a hand check: the carbon equivalent of 1045 is 0.575."},
+      {"h": "The result", "p": "The README lists its limits openly: results are educational estimates, the diagram is schematic, and the datasheet sources are secondary. Loading the MCP server in the Kiro IDE was not verified."},
+      {"h": "What I learned and what came next", "p": "Writing the limits section was the most useful part. It stopped me from over-claiming and told me what I should check next."}
+    ]
+  },
+  {
+    "title": "Steel defect detection verified",
+    "chips": [["Commits", "21"], ["Mean Dice, final", "0.6326"], ["False alarm rate", "0.9586"], ["Seeds", "3"]],
+    "story": [
+      {"h": "What it was", "p": "The steel defect detection repository got its last commit on 22 December, with fixes after an independent verification. It has 21 commits."},
+      {"h": "Why it mattered", "p": "A defect detector on a production line must not only find defects. It must also stay quiet on good steel. A single score hides that."},
+      {"h": "How I did it", "p": "The data is the Severstal steel sheet set: 12,568 training images and four defect classes. A small U-Net started at 0.132 mean Dice. After I fixed a checkpoint selection error, a compact U-Net reached 0.564 on the test split. An EfficientNet-B3 U-Net reached 0.6326 plus or minus 0.0196 over three seeds. I also tested oversampling of the rare class, a cross-dataset probe on two other defect sets, and the leakage between neighbouring frames, measured with a perceptual hash."},
+      {"h": "The result", "p": "The clean-image evaluation was the hard truth. At the default setting the model flags 95.86 percent of defect-free images, although it finds almost every defect image. The verifier asked me to clarify the clean-image split and a note on standard deviation, and I committed the leakage report."},
+      {"h": "What I learned and what came next", "p": "The headline number counts defect rows only. It is not an accuracy, and the README says so first. Not validated: one plant, one camera and no cross-plant test."}
+    ]
+  },
+  {
+    "title": "Thesis compiled with a reference verification report",
+    "chips": [["First compile", "101 pages"], ["Final compile", "115 pages"], ["References checked", "109"], ["Citation audit", "390 sentences"]],
+    "story": [
+      {"h": "What it was", "p": "On 22 December my USTB master's thesis on U71Mn heavy-rail steel was compiled from one LaTeX file, and on 23 December I wrote a reference verification report. The final compile on 29 December gave 115 pages."},
+      {"h": "Why it mattered", "p": "A thesis stands on its references. One wrong DOI or an unsupported claim is a real risk, and with more than 100 sources I could not check them by eye."},
+      {"h": "How I did it", "p": "The first XeLaTeX build gave 101 pages. Scripts compared 109 references with Crossref, OpenAlex and OpenLibrary: 105 were fine, 2 needed a fix (a wrong DOI and a wrong issue number), 2 could not be verified and none was fake. Later, a sentence-level audit read the cited PDFs against 390 sentences: 282 supported, 93 partial, 8 not supported and 7 unreadable. I fixed the findings, and an independent re-check of 73 sentences found 66 supported, 7 partial and none not supported."},
+      {"h": "The result", "p": "The last build has 115 pages and 201 bibliography items, none uncited, and no undefined citation or reference. Nine TODO lines remain, and the layout warnings are known."},
+      {"h": "What I learned and what came next", "p": "The checks were scripted and AI-assisted, and they did not replace my own reading of the key papers. I also noted that the cover template was for a doctoral thesis and must be compared with the school's master template."}
+    ]
+  }
+]

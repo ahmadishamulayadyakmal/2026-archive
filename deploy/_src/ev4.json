@@ -1,0 +1,79 @@
+[
+  {
+    "title": "CathodeScreen v0.1",
+    "chips": [["Materials screened", "12,823"], ["Finalists", "90"], ["Passed second check", "42"], ["Candidates", "12"], ["Voltage error", "0.26 V"]],
+    "story": [
+      {"h": "What it was", "p": "CathodeScreen is a tool that screens lithium and sodium cathode materials. The question: which battery materials are worth testing next? Work began on 28 December, and the v0.1 commit was made on 30 December."},
+      {"h": "Why it mattered", "p": "A new cathode can take weeks to test in a lab, and many of today's cathodes contain expensive cobalt. A computer can narrow thousands of options to a short list first."},
+      {"h": "How I did it", "p": "Known and possible materials come from open databases. Two models predict voltage, one from the formula and one from the crystal structure, and their average comes with a 90 percent range that held 90 percent of the time in tests. I filtered for high energy and near stability, and left out cobalt and toxic or very expensive elements. Two general atomistic models then relaxed each material as the ions left. A web viewer lets you set the filters yourself."},
+      {"h": "The result", "p": "Of 12,823 materials, 90 finalists remained, 42 passed the second check and 12 became candidates. The voltage error is 0.26 V on average against quantum calculations. The predicted charge is optimistic: for seven known materials, real cells gave 41 to 86 percent of the prediction."},
+      {"h": "What I learned and what came next", "p": "These are leads, not discoveries. Nothing was tested in a lab, and no battery life, safety or manufacturing check was made."}
+    ]
+  },
+  {
+    "title": "Thesis reference library organised",
+    "chips": [["PDFs", "492"], ["Cited in thesis", "117"], ["Renamed (R1 + R2)", "292 of 295"], ["Deleted", "0"]],
+    "story": [
+      {"h": "What it was", "p": "The reference folder of my thesis holds 492 PDFs. In December I sorted them into folders for cited, new, unused and other notes, and gave the files one naming style."},
+      {"h": "Why it mattered", "p": "Many files had names like a DOI or a number, and some were duplicates. A thesis needs a library that you can search and trust."},
+      {"h": "How I did it", "p": "On 23 December a first pass moved the files into folders, and it wrote a map and an undo script. On 28 December I placed 14 loose PDFs by matching the DOI, title and authors on page 1, and I renamed the files to the style year, author and title, with spaces. The year and author came from page 1 and from Crossref, not from the old file name. Duplicates went to an archive folder, and nothing was deleted."},
+      {"h": "The result", "p": "117 PDFs are cited in the thesis. In the first rename, 253 of 295 files changed, and the second raised it to 292 of 295. Three files stayed unrenamed because their year could not be confirmed."},
+      {"h": "What I learned and what came next", "p": "A file name should come from the document itself. One scanned paper had no text layer, so I used OCR to read it."}
+    ]
+  },
+  {
+    "title": "HaoYu Chinese reading app: 73 lessons, 5,400 HSK words",
+    "chips": [["Lessons", "73"], ["Vocabulary", "5,400"], ["Grammar patterns", "99"], ["HSK levels", "1 to 9"]],
+    "story": [
+      {"h": "What it was", "p": "HaoYu is a Mandarin reading app that I built, with an Indonesian interface and Indonesian translations. It follows the flow of reading apps like DuChinese: graded texts, pinyin, a word dictionary per tap and spaced repetition. All lesson texts were written for the project."},
+      {"h": "Why it mattered", "p": "I am learning Mandarin, and I wanted a tool that fits the way I study and that I can change myself."},
+      {"h": "How I did it", "p": "The levels follow the HSK 3.0 standard, levels 1 to 9. In late December I extracted 5,400 vocabulary entries from HSK 1 to 6 PDFs and checked them: the counts per level match the PDFs, and 20 random samples matched. An AI-assisted pass added Indonesian meanings, and a sample of 60 showed no wrong meaning and 4 awkward ones. A grammar guide has 99 patterns in 15 categories. The app also has flashcards with spaced repetition, quizzes, daily goals and statistics."},
+      {"h": "The result", "p": "The data counted by script is 73 lessons, 5,400 words and 99 grammar patterns. The lessons are dated from 1 to 30 December."},
+      {"h": "What I learned and what came next", "p": "The machine-made meanings and the grammar notes have not been checked by a native speaker, and the notes say so. The next step was to put the app online."}
+    ]
+  },
+  {
+    "title": "HaoYu goes live",
+    "chips": [["Live", "30 Dec"], ["Sync tests passed", "9"], ["Console errors", "0"], ["Browser widths tested", "320, 768, 1280"]],
+    "story": [
+      {"h": "What it was", "p": "On 30 December I deployed HaoYu to Vercel. At that point it needed no login, and an optional sync could move progress between devices."},
+      {"h": "Why it mattered", "p": "An app that lives only on my laptop is a draft. I wanted to read on my phone and keep my progress safe."},
+      {"h": "How I did it", "p": "The sync stores progress in a Supabase table that is closed to direct access. Rows are reached only through functions, with a hash of a secret code as the key. A migration file dated 30 December sets this up, and a live test script covers an empty pull, a push, a round trip, conflicts, a wrong hash and cleanup of the test row. Nine tests passed. Independent browser checks at 320, 768 and 1280 pixels found bugs, which I fixed in turn: the save button in the word panel, and a slow scroll at 320 pixels. I also changed the long press, so that it opens the word popup, and saving happens only through the button in the popup."},
+      {"h": "The result", "p": "The final live checks in headless Chrome passed at all three widths with no console errors."},
+      {"h": "What I learned and what came next", "p": "Anyone who knows the sync code can read the data, so the code is a key and must be kept secret, and there is no rate limit. Not tested: real touch devices, Safari and Firefox."}
+    ]
+  },
+  {
+    "title": "Quenching video rendered",
+    "chips": [["Length", "68 s"], ["File size", "18 MB"], ["Scenes", "7"], ["Tool", "Remotion"]],
+    "story": [
+      {"h": "What it was", "p": "On 30 December I rendered a video called Why does quenching make steel hard? It is an MP4 of about 18 MB and 68 seconds."},
+      {"h": "Why it mattered", "p": "Quenching is a basic idea in my field, and it is hard to explain in words. A short animation can do it in about a minute."},
+      {"h": "How I did it", "p": "I built it with Remotion, a React tool for video. The script has seven scenes. A hot piece of steel is cooled slowly, or plunged into water. Austenite holds dissolved carbon, and slow cooling lets it form layers of pearlite. A quench traps the carbon, and from about 220 degrees C the iron changes into martensite, with a taller box-shaped cell. The strained crystal blocks dislocations, so the steel is hard. The last scene says that tempering makes it useful."},
+      {"h": "The result", "p": "The render is the first of the metallurgy videos in this archive, and a timing file lists every narrated line."},
+      {"h": "What I learned and what came next", "p": "A story in seven small steps works better than a long list of facts. The same script became the base of a pixel-art version on 31 December. I did not measure views, and I do not know whether it was posted."}
+    ]
+  },
+  {
+    "title": "Fe-C phase diagram and PixelQuench Reels videos",
+    "chips": [["Fe-C video", "87 s"], ["Fe-C formats", "16:9 and 9:16"], ["PixelQuench", "51.3 s"], ["Canvas", "108 x 192"]],
+    "story": [
+      {"h": "What it was", "p": "On 31 December I finished two more videos: an explainer of the iron-carbon phase diagram, in a wide and a vertical Reels version, and a pixel-art Reels video called PixelQuench."},
+      {"h": "Why it mattered", "p": "The Fe-C diagram is the map of steel. I wanted a clear story for people who only see a messy chart, in the vertical format that social media uses."},
+      {"h": "How I did it", "p": "The diagram video uses standard textbook values: pure iron melts at 1538 degrees C, the eutectoid is at 727 degrees C and 0.76 percent carbon, austenite holds at most 2.14 percent carbon, and cementite has 6.67 percent. The curves are straight segments between those points, not fitted lines. A fix pass moved a label and re-recorded one sentence, and cut the length to 87.03 seconds. PixelQuench is 51.3 seconds at 1080 by 1920. It is drawn on a 108 by 192 pixel canvas, scaled by 10, with a 16-colour palette, narration, and chiptune music made by script."},
+      {"h": "The result", "p": "I checked stills for text inside the safe zone. The notes list known flaws: a label that overlaps the blade, some three-line subtitles, and a lattice that is only a sketch."},
+      {"h": "What I learned and what came next", "p": "I could not study the reference pixel-art channel because its pages did not load, so the style came from my own brief. Not checked: audio by ear and playback on a phone."}
+    ]
+  },
+  {
+    "title": "Photo backup counted",
+    "chips": [["Files", "21,640"], ["JPG", "17,430"], ["MP4", "1,547"], ["HEIC", "1,159"], ["RAW CR2", "202"]],
+    "story": [
+      {"h": "What it was", "p": "My photo backup folder holds 21,640 files. By type: about 17,400 JPG, 1,547 MP4 videos, 1,159 HEIC, 452 MOV, 403 PNG, 380 JPEG and 202 RAW CR2 files, and a few others."},
+      {"h": "Why it mattered", "p": "Photos are the biggest part of the year in terms of files, and they are the part that I could not tell honestly."},
+      {"h": "How I did it", "p": "I only counted files by extension. I did not open, read or copy any photo, and none is shown on this site. The file modified time of a backup is not the day a photo was taken, and the capture date lives in EXIF data that I did not read."},
+      {"h": "The result", "p": "So the archive has a count and no photo events. It does not say how many photos were taken in 2026, and the count includes files from earlier years. The scan found 21,640 files, not the 21,598 I had noted before."},
+      {"h": "What I learned and what came next", "p": "A count is true, and a date I cannot prove is not. Reading the capture dates would be the next step, if I decide to show photos by month."}
+    ]
+  }
+]

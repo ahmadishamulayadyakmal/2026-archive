@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Portfolio website repository started",
+    "chips": [["Commits on 30 Mar", "7"], ["Commits in March", "9"], ["Host", "GitHub Pages"]],
+    "story": [
+      {"h": "What it was", "p": "On 30 March I uploaded the first files of my personal website to a GitHub Pages repository. It was a one-page portfolio, put online through the GitHub upload button, with no build tools and no framework."},
+      {"h": "Why it mattered", "p": "I wanted one public place that shows what I studied and what I can do as a metallurgy engineer. A CV alone does not show work, and a website can link to it. It was also my first step into publishing code in 2026."},
+      {"h": "How I did it", "p": "The first day was messy. I uploaded three batches of files, renamed one page to a trial version, and then deleted the trial pages and the first index file again. That made seven commits on 30 March. On 31 March I committed the page as the initial portfolio website, and then replaced the index page with a new version."},
+      {"h": "The result", "p": "March has nine commits, all in this single repository. It is the only coding activity I can verify for the month, and the first public piece of work in this archive."},
+      {"h": "What I learned and what came next", "p": "I learned to keep trial pages out of the main branch and to name versions clearly. On 6 April I added achievements and certificate sections, and later in April I rebuilt the whole site."}
+    ]
+  },
+  {
+    "title": "Personal branding website relaunched",
+    "chips": [["Commits on 23 Apr", "2"], ["Site commits in April", "20"], ["All commits in April", "29"]],
+    "story": [
+      {"h": "What it was", "p": "On 23 April I relaunched the portfolio as a personal branding website. The same day I added Instagram and Weixin to the contact section."},
+      {"h": "Why it mattered", "p": "The March page was a first draft. I wanted a cleaner site that presents my background, skills, experience, education and contact details in one scroll. Today the page also has sections for research, certificates and projects, and it is the page I point people to."},
+      {"h": "How I did it", "p": "April was mostly repository work. On 10 April I made 14 commits that uploaded and deleted documents and swapped my CV file. On 21 April I deleted the old index page and the documents and assets folders, to start from a clean state. On 23 April two commits followed: the initial personal branding site, and the new contact links."},
+      {"h": "The result", "p": "The site repository has 20 commits in April. Together with the course repositories from 25 April, the month reaches 29 commits, the busiest month before November."},
+      {"h": "What I learned and what came next", "p": "Deleting everything and restarting was faster than patching old files. I also learned that a personal site needs small, frequent revisions rather than one big release. Two more revisions followed on 4 May."}
+    ]
+  },
+  {
+    "title": "Machine-learning CI workflow repositories",
+    "chips": [["Repositories", "3"], ["Commits that day", "9"], ["Model", "Random Forest"], ["MLflow", "2.19.0"], ["Python", "3.12.7"]],
+    "story": [
+      {"h": "What it was", "p": "On 25 April I pushed three small repositories for a Dicoding course on building machine-learning systems. One holds a data experiment, and two hold an MLflow project with a GitHub Actions workflow."},
+      {"h": "Why it mattered", "p": "I wanted to learn how a model goes from a notebook to something that retrains automatically on every push. That is closer to how software teams work than a single script on one laptop."},
+      {"h": "How I did it", "p": "The task was to predict a depression-risk label (low, medium or high) from a teen mental health dataset. A script cleans the data, and a Random Forest model is trained and logged with MLflow. The workflow installs Python 3.12.7 and MLflow 2.19.0, runs the MLflow project, picks up the latest run ID, saves the artefacts and builds a Docker image of the model."},
+      {"h": "The result", "p": "Nine commits landed that day. Two fixes show what went wrong first: one replaced sys.argv with argparse and declared the MLflow parameters, and another resolved a run ID conflict when the project is launched with the mlflow run command."},
+      {"h": "What I learned and what came next", "p": "Reproducible runs need declared parameters and a clean environment. I did not verify a Docker Hub push from the repository files, so I do not claim one. I reused the CI habit in later projects."}
+    ]
+  },
+  {
+    "title": "Portfolio site revisions",
+    "chips": [["Commits", "3"], ["Revisions", "rev1, rev1.1"], ["New documents", "2"]],
+    "story": [
+      {"h": "What it was", "p": "On 4 May I committed two revisions of the portfolio site, called rev1 and rev1.1. A third update followed on 5 May."},
+      {"h": "Why it mattered", "p": "After the April rebuild I wanted to tidy the content before I showed the site to more people. These were small steps, but they kept the site current and consistent with my CV."},
+      {"h": "How I did it", "p": "The 5 May update added two planning documents to the repository: a review of my certificates of about 209 lines and a projects guide of about 177 lines. It replaced a certificates CSV file with the Markdown review, and it changed the page script and the style sheet a little."},
+      {"h": "The result", "p": "May has only three commits, all in this repository. They are the only verified activity of the month, so May is a light month in this archive."},
+      {"h": "What I learned and what came next", "p": "Writing a review of my own certificates and projects showed me what the site was missing. The repository then stayed untouched until 9 November, when I added the continuous casting section."}
+    ]
+  },
+  {
+    "title": "Directory web app built in one day",
+    "chips": [["Commits", "14"], ["Day", "28 Sep"], ["Framework", "Next.js 16"], ["Database", "Postgres + RLS"], ["Phases done", "1 to 6"]],
+    "story": [
+      {"h": "What it was", "p": "On 28 September I built an alumni directory for a regional organisation. Only verified members can see it. I made 14 commits in one day."},
+      {"h": "Why it mattered", "p": "A directory holds personal data, so it must be safe before it is pretty. The README says the app was built with a focus on security and on Indonesian personal data protection law."},
+      {"h": "How I did it", "p": "I worked in phases. Phase 1 was the project setup, the database schema, row-level security and security tests. Phase 2 was login and password handling. Phases 3 and 4 added member profiles with visibility settings and photos, two-factor login and an admin dashboard. Phase 5 was the searchable directory. Phase 6 was account help and account deletion. The stack was Next.js 16, TypeScript, Tailwind, shadcn/ui, Supabase, Zod and Cloudflare Turnstile. Database tests run offline with PGlite."},
+      {"h": "The result", "p": "The README marks phases 1 to 6 as done and live in production. A new design, program and education columns, automatic home page statistics and the final privacy policy text were added the same day."},
+      {"h": "What I learned and what came next", "p": "Two bugs taught me something: a server action file may not export constants, and a button class name must be a string. Phase 7, hardening and a launch checklist, was still in progress in the README."}
+    ]
+  },
+  {
+    "title": "Portfolio gets a continuous casting research section",
+    "chips": [["Commits on 9 Nov", "3"], ["Stages shown", "4"], ["Page edits", "170 lines"]],
+    "story": [
+      {"h": "What it was", "p": "On 9 November my personal website got its biggest update since April: interactive animations and a section called Inside Continuous Casting."},
+      {"h": "Why it mattered", "p": "My master's research is about inclusions in continuous casting. Most people cannot picture that process from a paper, so I wanted a visitor to follow the steel with their own eyes."},
+      {"h": "How I did it", "p": "The section is an interactive diagram of the process with four stages: ladle, tundish, mold and strand. Each stage has its own text. The ladle is about refining and deoxidation, the tundish is a buffer where inclusions can float up, and the mold is where the jet of steel can carry inclusions deep into the liquid pool. Three commits went in that day. One updated the page content to match my new CV, with about 170 changed lines in the index page. Another added six course certificate files and filled in their years."},
+      {"h": "The result", "p": "The site now links my research to a picture that a visitor can click through, next to the experience, education and projects sections."},
+      {"h": "What I learned and what came next", "p": "Explaining a model in a small interactive page forced me to say what each stage really does. The same continuous casting case was the base of the solver work two days later."}
+    ]
+  },
+  {
+    "title": "Macrosegregation solver baseline committed",
+    "chips": [["Commits", "2"], ["Baseline", "v1.0 and v1.1"], ["Bloom", "380 x 280 mm"], ["Steel", "U71Mn"]],
+    "story": [
+      {"h": "What it was", "p": "On 11 November I froze the state of my Fortran solver in two commits: the master state before version 1.1, and then the baseline of version 1.1. The project is about where large inclusions in a U71Mn bloom (380 by 280 mm) come from during continuous casting."},
+      {"h": "Why it mattered", "p": "A simulation result is only worth something if I can say which code produced it. Before I changed anything more, I wanted a fixed point that every later result could be traced back to."},
+      {"h": "How I did it", "p": "The first commit, baseline v1.0 r4, records the master state before the change and is identical to the snapshots of four earlier sub-projects. The second, baseline v1.1, adds three options (fc_cap, ws_mode and avg_out) and restart fixes taken from the development solvers v12 to v14. The mold and nozzle inputs stayed the same. The workspace holds a 3-D flow solver called p2flow, a particle-tracking solver and a sectional population-balance script. The 3-D flow fields are large, 4.9 GB and 2.9 GB, and a flow run takes about 20 hours."},
+      {"h": "The result", "p": "The repository had 18 commits between 11 and 22 November, and everything after the baseline can be compared with it."},
+      {"h": "What I learned and what came next", "p": "Version tags are cheap, and reruns are not. The next week produced a results chapter and a long verification."}
+    ]
+  }
+]
