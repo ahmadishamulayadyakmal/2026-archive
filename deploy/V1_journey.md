@@ -85,3 +85,25 @@ Tests (one headless Chrome at a time, Chrome closed after each run):
 Not tested: real phones, screen readers, Safari, Firefox, a real GPU, a real Gemini key. The look is my reading of anubi.io from screenshots and computed styles at one time. I did not check contrast with a tool (muted grey `#62625c` on `#fcfcfa` is about 6:1 by calculation, the lighter `#8a8a82` statement line is about 3.4:1 and is large text).
 
 Frame timing note (round 3): at 320 px with CPU 4x the live steady-scroll run was noisy: first run p50 20.9 ms, p95 45.9 ms (fail of my own p95 < 33 ms bar), rerun p50 16.8 ms, p95 29.3 ms, 10 of 258 frames over 33 ms. Round 2 measured p95 16.8 ms on the dark page, so this look is heavier on a throttled CPU. Both runs are in v3_r2motion_live.txt. Not optimised further.
+
+## Round 4: year progress view (no explorer theme)
+Owner ask: no explorer or adventure theme, a progress visualisation of the year in anubi.io style, with attractive photos and illustrations. Commit b8ecd25. This replaces the journey brief. Sections above are history.
+
+What changed:
+- **Removed.** Traveller, adventure path, fog regions, landmarks, signs, "trail" and explorer wording. Old screenshots moved to `deploy/old_screens/` (not deleted).
+- **Kept from round 3.** Paper page, floating pill header, floating hero cards, scribbles, bold Epilogue type, word reveals, soft ease-out, floating bottom pill, fonts from `site/vendor/fonts/`.
+- **Progress view.** A 4 px line at the top fills across the year while you scroll. 12 month blocks with a giant month name (it drifts a little with scroll on wide screens), a commit bar that fills when the block comes into view, a commits count-up, and event cards that slide in. The bottom pill shows the current month, 12 progress segments, and Prev / Next month.
+- **Honest empty months.** 6 months with no verified event (January, February, June, July, August, October) show an outlined month name, an empty dashed bar and "Quiet month. No verified event, no commits found." No fake events. All 28 events stay.
+- **Numbers.** Stat cards count up (276 commits, 73 lessons, 5,400 words, 115 thesis pages, 4 videos, 21,640 files in the photo backup). Commits-per-month chart kept.
+- **Images.** 15 events have a real image from my own work, 13 have an SVG illustration I drew (own art). Real images: HaoYu (2, from the live site), Alloy Alchemist (2), macrosegregation fields (2), ML metallurgy charts (2), industrial ML benchmark, steel microstructure, steel defect detection, nickel chart, CathodeScreen chart, 2 frames from my metallurgy videos. All resized to 720 px wide, webp, 9 to 41 KB each (total 336 KB), lazy-loaded except the hero ones. No outside stock photo was used, so there is nothing to credit besides my own work (README Credits and a note in the page footer). No personal photo, face, name, path, phone or key. Source paths stay only in a local script outside the repo.
+- **Kept working.** Gemini box (round 1 CORS fix, bad key message), filters, card dialog with Enter / Esc focus, keyboard, reduced motion (0 animations, everything visible), `vercel.json` outputDirectory `site`.
+
+Tests (one headless Chrome at a time, free memory about 13 GB, Chrome closed after each run; `deploy/v4_test.mjs`):
+- Local `deploy/v4_test_local.txt`: ALL PASS at 320, 768, 1280 and reduced motion 320, 1280. Checks: 28 events, 12 months, 6 quiet, no horizontal scroll, 0 broken images, all 28 cards revealed, all 28 open their own card, Enter/Esc focus, Next/Prev change the month label, 0 console errors, bad key gives a readable message.
+- Page weight: 464 to 505 KB transferred on a cold load plus a full scroll (23 requests, includes fonts, JS and all lazy images).
+- Frame timing: 1280 px, steady scroll, avg 4.2 ms, p95 4.3 ms. 320 px, CPU 4x, steady scroll: avg 6.0 ms, p50 4.2, p95 8.4, 1 frame over 33 ms. This is much lighter than round 3.
+- Live (after push, `/`, `/data.json`, `/img/e23.webp` and a font all return 200): `deploy/v4_test_live.txt`, `deploy/cold_v4.txt` (cold_test x5 ALL OK).
+- Screenshots: `site/screens/v4-{1280,768,320}-{hero,nov,quiet,card,log,guide}.png`. Before (round 3 look): `deploy/old_screens/v3-*.png`.
+- Privacy grep on site/, README, notes (R9000P, C:\Users, drive paths, email): 0 hits.
+
+Not tested: real phones, screen readers, Safari, Firefox, a real GPU, a real Gemini key. Images are my reading of what each figure shows (for example the two macrosegregation fields stand for the baseline and results events; the quenching and Fe-C images are video frames, not stills of the final MP4). Contrast was not checked with a tool.
