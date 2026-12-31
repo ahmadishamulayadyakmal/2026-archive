@@ -24,17 +24,21 @@ All facts come from git logs and file timestamps on the owner's machine. Details
 
 ## Google AI use
 The "Ask my 2026" box calls the Gemini API from the browser.
-- Endpoint: `POST https://generativelanguage.googleapis.com/v1beta/interactions` with header `x-goog-api-key` and `Api-Revision: 2026-05-20`.
-- Model: `gemini-helium`.
-- Both were taken from the official Gemini API docs on 2026-12-31.
+- Endpoint: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` with only the headers `Content-Type` and `x-goog-api-key` (any extra header breaks the CORS preflight).
+- Model: `gemini-2.5-flash`.
+- The CORS preflight was checked with curl from the site origin (HTTP 200).
 - The visitor pastes their own API key. It is kept only in the input box and in `sessionStorage` for that tab. It is never written to a file or sent anywhere except Google.
 - The prompt holds only the contents of `data.json` and the question, and tells the model to use only that data.
 - With no key, or if the call fails, the page shows a pre-written summary built from the data in plain code.
 
 ## Honest limits
-- The Gemini call was NOT tested with a real key. Whether the browser call is allowed (CORS) and the exact response shape are unverified. The parser reads `output_text` or `steps[].content[].text` as in the docs.
+- The Gemini call was NOT tested with a real key. The preflight passes and a bad key gives a readable error, but a successful answer and the model name are unverified. The parser reads `candidates[0].content.parts[].text`.
 - Model answers can be wrong. The prompt asks it not to invent, but that is not guaranteed.
 - A browser key is exposed to that browser. Use a restricted key.
 - Counts are as of 2026-12-31. Commit counts include merge commits. Photo counts are file counts, not photos taken in 2026.
 - Video lengths, views, EXIF dates and macrosegregation results are not in the data.
 - Tested only in headless Chrome. No real phone, screen reader or Safari/Firefox test.
+
+## Credits
+- Traveller, landmarks, icons, guide and map: drawn for this project as SVG. No outside art.
+- Motion: plain CSS and vanilla JavaScript. The traveller uses a rigged SVG (hip, knee, shoulder, elbow joints) driven by a walk phase that follows distance walked, and a critically damped spring that follows the scroll. No library, no third-party asset, nothing in site/vendor/. External libraries (lottie-web, GSAP, Lenis) were considered and skipped: they add 20-60 KB gzip and need no licence file here because none is used.

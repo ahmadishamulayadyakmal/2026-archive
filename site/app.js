@@ -239,22 +239,25 @@
       if (cur < 0) t = region; else t = region + " \u00b7 landmark " + (cur + 1) + " of " + evs.length;
       if (hud.textContent !== t) hud.textContent = t;
     }
-    var ridgeW = 1;
-    function frame() {
-      ticking = false;
-      var sy = window.pageYOffset;
-      var ty;
-      if (reduce.matches) ty = jumpY != null ? jumpY : 0;
-      else ty = (sy + vh * 0.45 - mapTop) / scale;
-      ty = Math.max(0, Math.min(H, ty));
+    // Traveller: a spring follows the scroll target (soft start and stop). Walk phase advances with distance
+    // walked, so stride matches speed. Limbs are rotated from that phase; scripts below own the pose.
+    var tv = {};
+    ["BA", "BF", "BL", "BS", "T", "FL", "FS", "FA", "FF"].forEach(function (n) { tv[n] = $("tv" + n); });
+    var tsvg = trav.firstElementChild;
+    var seeded = false, targetY = 0, posY = 0, velY = 0, phase = 0, face = 1, faceTo = 1, amp = 0, lastT = 0, raf = 0, lean = 0, lastPX = 500;
+    function rot(g, a, cx, cy) { g.setAttribute("transform", "rotate(" + a.toFixed(1) + " " + cx + " " + cy + ")"); }
+    function pose(bob, leanDeg) {
+      var s = Math.sin(phase), c = Math.cos(phase), s2 = Math.sin(phase + Math.PI), c2 = Math.cos(phase + Math.PI);
+      rot(tv.FL, -30 * amp * s, 20, 36); rot(tv.FS, 52 * amp * Math.max(0, c), 20, 45);
+      rot(tv.BL, -30 * amp * s2, 20, 36); rot(tv.BS, 52 * amp * Math.max(0, c2), 20, 45);
+      rot(tv.FA, 25 * amp * s + 3, 20, 22); rot(tv.FF, -(8 + 16 * amp), 20, 29);
+      rot(tv.BA, 25 * amp * s2 - 3, 20, 22); rot(tv.BF, -(8 + 16 * amp), 20, 29);
+      tv.T.setAttribute("transform", "translate(0 " + bob.toFixed(2) + ") rotate(" + leanDeg.toFixed(1) + " 20 36)");
+      tsvg.style.transform = "scaleX(" + face.toFixed(3) + ")";
+    }
+    function renderWorld(ty) {
       curY = ty;
-      var tx = xAt(ty);
-      var dx = xAt(Math.min(H, ty + 12)) - xAt(Math.max(0, ty - 12));
-      if (Math.abs(dx) > 0.3) { trav.classList.toggle("flip", dx < 0); }
-      lastX = tx;
-      trav.style.transform = "translate3d(" + (tx * scale).toFixed(1) + "px," + (ty * scale).toFixed(1) + "px,0)";
       walked.style.clipPath = "inset(0 0 " + ((1 - ty / H) * 100).toFixed(2) + "% 0)";
-      // visited landmarks
       var idx = -1;
       for (var k = 0; k < evs.length; k++) { if (evs[k].y <= ty + 4) idx = k; else break; }
       if (idx !== lastIdx) {
@@ -262,9 +265,53 @@
         lastIdx = idx;
       }
       hudText();
-      if (!reduce.matches) {
+    }
+    function place2(ty) {
+      var tx = xAt(ty);
+      trav.style.transform = "translate3d(" + (tx * scale).toFixed(1) + "px," + (ty * scale).toFixed(1) + "px,0)";
+      return tx;
+    }
+    function tick(now) {
+      raf = 0;
+      var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+      lastT = now;
+      // critically damped spring toward the scroll target (k = stiffness 5.5 per second)
+      var k = 5.5, prev = posY;
+      velY += (k * k * (targetY - posY) - 2 * k * velY) * dt;
+      posY += velY * dt;
+      posY = Math.max(0, Math.min(H, posY));
+      var dy = posY - prev, speed = Math.abs(dy) / dt;           // map units per second
+      var px = place2(posY);
+      var dxp = px - lastPX; lastPX = px;
+      if (Math.abs(dxp) > 0.02) faceTo = dxp * (dy >= 0 ? 1 : -1) >= 0 ? 1 : -1;
+      face += (faceTo - face) * (1 - Math.exp(-dt * 9));
+      var ampTo = 1 - Math.exp(-speed / 140);
+      amp += (ampTo - amp) * (1 - Math.exp(-dt * 8));
+      phase += Math.abs(dy) * 0.045;                              // about 140 map units per full stride
+      var slope = Math.abs(xAt(Math.min(H, posY + 12)) - xAt(Math.max(0, posY - 12))) / 24;
+      var leanTo = (4 * amp + 7 * Math.min(1, slope) * amp);
+      lean += (leanTo - lean) * (1 - Math.exp(-dt * 6));
+      pose(-1.5 * amp * (0.5 + 0.5 * Math.cos(2 * phase)) + 0, lean);
+      renderWorld(posY);
+      var moving = Math.abs(targetY - posY) > 0.4 || Math.abs(velY) > 0.8 || amp > 0.01;
+      trav.classList.toggle("idle", !moving);
+      if (moving) raf = requestAnimationFrame(tick); else { lastT = 0; velY = 0; posY = targetY; amp = 0; pose(0, 0); renderWorld(posY); place2(posY); }
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    function frame() {
+      ticking = false;
+      var sy = window.pageYOffset;
+      var ty;
+      if (reduce.matches) ty = jumpY != null ? jumpY : 0;
+      else ty = (sy + vh * 0.45 - mapTop) / scale;
+      targetY = Math.max(0, Math.min(H, ty));
+      if (!seeded) { seeded = true; posY = targetY; lastPX = xAt(posY); }
+      if (reduce.matches) {
+        posY = targetY; velY = 0; amp = 0; pose(0, 0); place2(posY); renderWorld(posY); trav.classList.remove("idle");
+      } else {
+        kick();
         // season sky: month position 0..12, seasons centred on Jan.5(winter), Apr(spring), Jul(summer), Oct(autumn)
-        var p = ty / H * 12;
+        var p = posY / H * 12;
         [["sk1", 4], ["sk2", 7], ["sk3", 10]].forEach(function (x) {
           var dd = Math.abs(p - x[1]);
           $(x[0]).style.opacity = Math.max(0, 1 - dd / 3).toFixed(2);
@@ -272,9 +319,6 @@
         var w = innerWidth;
         $("ridge1").style.transform = "translate3d(" + (-((sy * 0.05) % w)).toFixed(1) + "px,0,0)";
         $("ridge2").style.transform = "translate3d(" + (-((sy * 0.12) % w)).toFixed(1) + "px,0,0)";
-        trav.classList.add("walking");
-        clearTimeout(walkTimer);
-        walkTimer = setTimeout(function () { trav.classList.remove("walking"); }, 140);
       }
     }
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
