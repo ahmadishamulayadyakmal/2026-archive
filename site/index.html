@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 Archive: a year in an alloy</title>
+<meta name="description" content="A 12-month timeline of one year of code, research, video, language and photo work, built only from git logs and file dates.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timeline">Skip to timeline</a>
+<header class="hero"><div class="wrap">
+  <h1>My 2026 Archive: <span>a year in an alloy</span></h1>
+  <p class="sub">Twelve months, heated, worked and cooled. Every entry comes from git logs and file dates. Months with no verified event stay quiet.</p>
+  <ul class="stats" id="stats" aria-label="Year totals"></ul>
+</div></header>
+
+<main class="wrap">
+  <section aria-labelledby="h-curve">
+    <h2 id="h-curve">The cooling curve</h2>
+    <p class="hint">Git commits per month. Months with no commits found sit at zero.</p>
+    <div class="curve" id="curve"></div>
+  </section>
+
+  <section aria-labelledby="h-time">
+    <h2 id="h-time">Timeline</h2>
+    <div class="filters" role="group" aria-label="Filter by category" id="filters"></div>
+    <p class="note" id="count" role="status" aria-live="polite"></p>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section aria-labelledby="h-ask">
+    <h2 id="h-ask">Ask my 2026 (Gemini)</h2>
+    <div class="ask">
+      <p class="note">Paste your own Gemini API key to ask questions. The key stays in this tab (sessionStorage) and goes only to Google. Only the archive data is sent as context. No key? Read the summary below.</p>
+      <label for="key">Gemini API key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key (kept for this tab only)">
+      <label for="q">Your question</label>
+      <textarea id="q" rows="2" maxlength="500">Which month was the busiest, and what happened in it?</textarea>
+      <button class="btn" id="go" type="button">Ask</button>
+      <div class="answer" id="answer" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p id="note"></p>
+  <p>Photos: only a file count is shown. No photo, phone number, email or key is in this site.</p>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
