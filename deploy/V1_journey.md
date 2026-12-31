@@ -107,3 +107,19 @@ Tests (one headless Chrome at a time, free memory about 13 GB, Chrome closed aft
 - Privacy grep on site/, README, notes (R9000P, C:\Users, drive paths, email): 0 hits.
 
 Not tested: real phones, screen readers, Safari, Firefox, a real GPU, a real Gemini key. Images are my reading of what each figure shows (for example the two macrosegregation fields stand for the baseline and results events; the quenching and Fe-C images are video frames, not stills of the final MP4). Contrast was not checked with a tool.
+
+## Round 5 (fixes after the independent check `check/v4_check.md`)
+Commit 5a5b3f5. Before the fixes live `/screens/_shot.mjs` returned 200 with local paths.
+
+- **D-2 HIGH, served private files.** `site/screens/` (screenshots and `_shot.mjs`) moved out of the served folder to `deploy/screens/` (README updated). `_shot.mjs` and the old `clean_sources.mjs` (both held local paths) removed from the repo and kept only outside it. Drive paths in `data/SOURCES.md` shortened to folder names. Vercel serves only `site/` (`vercel.json` outputDirectory). Check `deploy/scan_served.ps1`, output `deploy/scan_live_r5.txt` (live): all 28 files of `site/` give 200 and contain no `D:\`, `D:/`, `C:\Users`, `file://`, `R9000P`, e-mail or key pattern; `/screens/_shot.mjs`, `/screens/v4-1280-hero.png`, `/screens/`, `/deploy/...`, `/check/...`, `/.vercel/project.json`, `/vercel.json`, `/README.md`, `/data/archive.json` all give 404. (`site/.gitignore` is not deployed, 404, by design.)
+- **D-1 too close to anubi.io.** Own hero: new palette (ember orange, teal, indigo, gold; darker shades for text so contrast holds), own scribble set (ember zigzag underline, teal dotted arc, teal arrow to the button, indigo coil, gold sparkles instead of asterisks), new card positions (no ring around the wordmark), statement moved to the bottom right and right-aligned with an ember bar. Kept the spirit: bold type, soft motion, pill header.
+- **D-3.** At 320 px the two hero cards now sit above the wordmark; extra scribbles hidden on phones.
+- **D-4.** Giant type letter-spacing -0.075em to -0.05em, letters no longer touch.
+- **D-5.** Chart labels 11 px to 19 px in a 560 px wide chart that scrolls inside its own box on phones (focusable, labelled).
+- **D-6.** "web explorer" to "web viewer" in `data/archive.json`, `site/data.json`, `site/data.js`.
+- **D-7.** Every picture has a label: "Screenshot of the app", "Figure from the project", "Frame from the video" or "Illustration" (on cards and in the detail card). Footer and README say a picture shows the project an event belongs to and is not proof of the event.
+- **D-8.** Month label switches when the month header is 200 px below the top (was 130 px), so it follows what is on screen better.
+- **D-9.** The quenching frame (245x380) is the largest source I have; it stays contained on a dark background. Not fixed.
+- **D-10.** Count-ups now start at 0 before they run (no 119, 0, 119 flash). With reduced motion or a keyboard focus jump the final number shows at once.
+- **Tests.** I force `prefers-reduced-motion: no-preference` in my motion runs (`v4_test.mjs`), and also run the reduced mode on purpose (0 animations). Local `deploy/v4_test_local.txt` ALL PASS; live `deploy/v4_test_live.txt` and `deploy/cold_v5.txt` below. One Chrome at a time, free memory 10 to 13 GB.
+- Not tested: real phones, screen readers, Safari, Firefox, a real Gemini key, EXIF of the webp files.
