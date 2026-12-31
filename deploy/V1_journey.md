@@ -36,3 +36,28 @@ Live: https://archive-2026-lovat.vercel.app (commit 907079d, Vercel deploy serve
 Tests: `deploy/v1_fix_test.mjs` (local and live: `deploy/v1_fix_live.txt`, ALL PASS), `deploy/v1_test_fix1_local.txt`, `deploy/v1_test_fix1_live.txt`, `deploy/cold_v1_fix1.txt`. Screenshots: `site/screens/fix-*.png`.
 
 Still not tested: a real working Gemini key (model name `gemini-2.5-flash` not confirmed with a key; I could not read the models page), real phones, screen readers, Safari, Firefox.
+
+## Round 2: realistic traveller
+Owner ask: more realistic, softer, less stiff; outside GitHub libraries allowed.
+
+What changed (commit 22a8194):
+- **Rigged walker.** The traveller is now an SVG with joints: hip, knee, shoulder, elbow, two legs, two arms, backpack, hat, staff with lantern, ground shadow. JS sets the joint angles each frame from a walk phase.
+- **Stride follows distance.** Phase advances with distance walked, so slow scroll gives small slow steps and fast scroll gives a full stride. Step size (amplitude) eases with speed.
+- **Body language.** Body bob (twice per stride), forward lean that grows with speed and with how much the trail bends, arm counter-swing, knee bend in the swing phase.
+- **Faces the way it walks.** The sprite turns smoothly (eased scaleX, no flip). Walking back up turns it around.
+- **Idle.** When it stops, limbs relax and the body breathes (CSS, 3.8 s loop). No JS runs while idle.
+- **Soft motion.** A critically damped spring (stiffness 5.5/s) follows the scroll position, so the traveller speeds up and slows down gently and never snaps. Walked trail, landmark "seen" state and HUD follow the traveller, not the raw scroll. Sky and parallax still follow scroll.
+- **Soft easing.** Landmark reveal 0.9 s ease-out (no bounce), hover scale 0.45 s, card rises with a small scale-in 0.55 s.
+- **Reduced motion.** Static traveller (pose 0, no spring, no breathing, 0 running animations). Jumps only when a landmark is opened.
+- **No external lib.** Considered lottie-web, Rive, GSAP and Lenis. Skipped: a rigged SVG driven by a spring gives the same result with 0 KB added JS and no licence risk. Lenis would also hijack native scroll, which hurts keyboard and touch. `site/vendor/` is not needed. Page JS is the same `app.js` (about 28 KB raw). Credits are in `README.md`.
+- README Google AI section corrected to the round 1 endpoint and model.
+
+Tests (headless Chrome via CDP; `deploy/v1_r2_test.mjs`, local `deploy/v1_r2_local.txt`, live `deploy/v1_r2_live.txt`):
+- Jump scroll of 1500 px: traveller travels about 880 px (320) / 1014 px (1280) over 5 s, never snaps (1280: max step 9 px per frame), 166-288 distinct leg poses, ease-in (first 80 ms of motion 108 px, a later 80 ms 158 px), ends in idle.
+- 320 px, CPU 4x, steady scroll 5 s: 417 frames, avg 12.0 ms, p50 12.5, p95 16.8, max 25 ms, 0 frames over 33 ms. A 1500 px jump at CPU 4x gives one stall of about 290 ms (layout of the scroll jump).
+- 1280 px, CPU 1x: avg 4.2 ms, p95 4.3 ms.
+- Reduced motion: 0 running animations, no idle breathing, 0 console errors.
+- Full suite (28 landmarks open cards, keyboard, 320/768/1280, reduced): ALL PASS local (`v1_test_r2_local.txt`) and live (`v1_test_r2_live.txt`). Round 1 fix test: ALL PASS. `cold_test.mjs` live, 5 runs: ALL OK (`cold_v1_r2.txt`).
+- Screenshots: `site/screens/r2-*.png`.
+
+Not tested: real phones, screen readers, Safari, Firefox; real GPU; how the walk looks to a human eye in motion (only measured numerically and in still frames); Gemini with a real key.
