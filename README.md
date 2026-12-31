@@ -21,7 +21,7 @@ A static site for the DEV "Build Your 2026 Archive" challenge. It shows 2026 as 
 - `site/data.json`: the same data, copied from `data/archive.json`.
 - `site/img/`: 15 webp images (each under 150 KB) from my own projects, see Credits.
 - `site/vendor/fonts/`: local fonts with their licence files.
-- `site/screens/`: screenshots at 320, 768 and 1280 px.
+- `deploy/screens/`: screenshots at 320, 768 and 1280 px (kept outside `site/` so they are not served).
 
 ## Data sources
 All facts come from git logs and file timestamps on the owner's machine. Details, exclusions and what was left out are in `data/SOURCES.md`. Nothing was invented. Photos are shown as a file count only. No photo, phone number, email, certificate or key is in the site.
@@ -50,6 +50,6 @@ The "Ask my 2026" box calls the Gemini API from the browser.
   - Screenshots of my apps: HaoYu (live site, 2 images), Alloy Alchemist (2 images).
   - Charts and result figures from my own projects: macrosegregation fields (2), ML metallurgy (2), industrial ML benchmarks, steel microstructure, steel defect detection, critical minerals (Indonesian nickel), CathodeScreen.
   - Two frames from my own metallurgy videos (quenching, Fe-C phase diagram).
-  - The other 13 events use illustrations I drew as inline SVG. No outside photo or stock image is used, so there is nothing to credit.
+  - The other 13 events use illustrations I drew as inline SVG. No outside photo or stock image is used, so there is nothing to credit. Each picture carries a small label ("Screenshot of the app", "Figure from the project", "Frame from the video", "Illustration"). A picture shows the project an event belongs to; it is not proof of the event itself.
   - Images were resized to 720 px wide and saved as webp, each under 150 KB (about 330 KB in total).
 - Motion: plain CSS and vanilla JavaScript, no library (about 24 KB of JS). three.js, GSAP, Lenis and lottie-web were considered and skipped.

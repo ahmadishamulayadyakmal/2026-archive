@@ -4,8 +4,8 @@
 
   function start(D) {
     var NS = "http://www.w3.org/2000/svg";
-    var COLORS = { code: "#f07a2a", research: "#175ecc", video: "#ee4b6a", language: "#7b61ff", photo: "#d9a400" };
-    var TINT = { code: "#fde3d1", research: "#dbe6fb", video: "#fbd7df", language: "#e5e0ff", photo: "#fff1b8" };
+    var COLORS = { code: "#d9480f", research: "#0a7d7d", video: "#d63364", language: "#4b3fe0", photo: "#9a7400" };
+    var TINT = { code: "#ffe4d6", research: "#d6f0ef", video: "#fbd9e3", language: "#e3e0ff", photo: "#fbefc4" };
     var KIND = { code: "Code", research: "Research", language: "Language", photo: "Photo", video: "Video" };
     var CATS = [["code", "Code"], ["research", "Research"], ["language", "Language"], ["photo", "Photo"], ["video", "Video"]];
     // real images (from my own projects) by event index; everything else gets a drawn illustration
@@ -60,7 +60,13 @@
       var rr = (ix * 37 + 11) % 100, mk = '<g fill="none" stroke-linecap="round" stroke-width="7"><path d="M' + (30 + rr % 40) + ' 40v26M' + (17 + rr % 40) + ' 53h26" stroke="#7b61ff"/><path d="M340 ' + (230 + rr % 30) + 'c14-12 30 6 14 14s-24-10-6-18" stroke="#f07a2a"/><path d="M40 262c30-6 60-10 90-8" stroke="#ffd22e" stroke-width="9"/></g>';
       return '<svg class="illo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="300" fill="' + T + '"/>' + mk + g + "</svg>";
     }
-    function mediaHTML(ix, cat, eager) {
+    var CAPT = { shot: "Screenshot of the app", fig: "Figure from the project", frame: "Frame from the video", illo: "Illustration" };
+    function capOf(ix) { return IMG[ix] ? ({ 11: "shot", 18: "shot", 23: "shot", 24: "shot", 25: "frame", 26: "frame" }[ix] || "fig") : "illo"; }
+    function mediaHTML(ix, cat, eager, cap) {
+      var h = mediaCore(ix, cat, eager);
+      return cap ? h + '<span class="cap">' + CAPT[capOf(ix)] + "</span>" : h;
+    }
+    function mediaCore(ix, cat, eager) {
       if (IMG[ix]) {
         var pad = CONTAIN[ix] ? ' style="object-fit:contain;background:' + CONTAIN[ix] + '"' : "";
         return '<img src="img/e' + (ix < 10 ? "0" : "") + ix + '.webp" alt="' + IMG[ix] + '"' + pad + (eager ? "" : ' loading="lazy"') + ' decoding="async" width="720" height="540">';
@@ -75,8 +81,8 @@
     (function () {
       var pick = [23, 6, 26, 11, 19, 25, 14, 15, 18];
       // [left %, top %, tilt deg, scroll depth, width px, bob seconds]
-      var POS = [[3, 23, -6, .12, 140, 7], [19, 11, 4, .2, 150, 8.5], [41, 8, -3, .08, 140, 6.5], [62, 9, 5, .18, 150, 9], [80, 20, -4, .1, 140, 7.5],
-        [84, 52, 6, .22, 140, 8], [66, 77, -5, .14, 150, 6.8], [41, 79, 4, .1, 140, 9.2], [3, 49, -4, .2, 136, 7.2]];
+      var POS = [[2, 17, -5, .12, 140, 7], [16, 44, 4, .2, 150, 8.5], [3, 67, -3, .08, 136, 6.5], [74, 12, 5, .18, 150, 9], [87, 30, -4, .1, 140, 7.5],
+        [78, 50, 6, .22, 146, 8], [42, 80, -5, .14, 150, 6.8], [54, 8, 3, .1, 140, 9.2], [29, 9, -3, .2, 136, 7.2]];
       var box = $("floaters");
       pick.forEach(function (ix, n) {
         var e = all[ix].e, p = POS[n];
@@ -123,7 +129,7 @@
       var h = el("h3", "mname", m.name); h.id = "mh-" + m.month;
       head.appendChild(h);
       var meta = el("div", "mmeta mono");
-      var num = el("span", "mc", String(c));
+      var num = el("span", "mc", reduce.matches ? String(c) : "0");
       meta.appendChild(num); meta.appendChild(el("span", null, " commits"));
       meta.appendChild(el("span", "dot", " \u00b7 "));
       meta.appendChild(el("span", null, m.events.length + (m.events.length === 1 ? " event" : " events")));
@@ -144,7 +150,7 @@
           b.style.setProperty("--n", k % 3);
           b.setAttribute("aria-label", e.date + ": " + e.title + ". " + KIND[e.category] + ".");
           b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "card");
-          b.innerHTML = '<span class="em">' + mediaHTML(ix, e.category, false) + '</span><span class="eb"><span class="ek mono">' + e.date.slice(5).replace("-", "/") + " \u00b7 " + KIND[e.category] + '</span><span class="et"></span></span>';
+          b.innerHTML = '<span class="em">' + mediaHTML(ix, e.category, false, true) + '</span><span class="eb"><span class="ek mono">' + e.date.slice(5).replace("-", "/") + " \u00b7 " + KIND[e.category] + '</span><span class="et"></span></span>';
           b.querySelector(".et").textContent = e.title;
           b.addEventListener("click", function () { openCard(ix, true); });
           evs.push({ i: ix, e: e, m: m, btn: b, cat: e.category });
@@ -163,11 +169,12 @@
           e.target.classList.add("in"); mio.unobserve(e.target);
           var mm = mons.filter(function (x) { return x.sec === e.target; })[0];
           if (mm && mm.c && !reduce.matches) countUp(mm.num, mm.c, 1400);
+          else if (mm) mm.num.textContent = String(mm.c);
         });
       }, { rootMargin: "0px 0px -12% 0px" });
       mons.forEach(function (x) { mio.observe(x.sec); });
-      mo.addEventListener("focusin", function (e) { var sec = e.target.closest && e.target.closest(".month"); if (sec) sec.classList.add("in"); });
-    } else mons.forEach(function (x) { x.sec.classList.add("in"); });
+      mo.addEventListener("focusin", function (e) { var sec = e.target.closest && e.target.closest(".month"); if (sec && !sec.classList.contains("in")) { sec.classList.add("in"); var mm2 = mons.filter(function (x) { return x.sec === sec; })[0]; if (mm2) { if (mm2.c && !reduce.matches) countUp(mm2.num, mm2.c, 1400); else mm2.num.textContent = String(mm2.c); } } });
+    } else mons.forEach(function (x) { x.sec.classList.add("in"); x.num.textContent = String(x.c); });
 
     function countUp(b, to, dur) {
       var t0 = null;
@@ -218,7 +225,7 @@
       sel = i;
       st.btn.setAttribute("aria-expanded", "true");
       card.style.setProperty("--c", COLORS[e.category]);
-      $("c-media").innerHTML = mediaHTML(i, e.category, true);
+      $("c-media").innerHTML = mediaHTML(i, e.category, true, true);
       var im = $("c-media").querySelector("img"); if (im) im.setAttribute("alt", "");
       $("c-kind").textContent = KIND[e.category] + ", " + st.m.name;
       $("c-title").textContent = e.title;
@@ -260,10 +267,10 @@
       p = Math.max(0, Math.min(1, p));
       $("topfill").style.transform = "scaleX(" + p.toFixed(4) + ")";
       var idx = -2;
-      if (sy + 130 >= yTop) {
+      if (sy + 200 >= yTop) {
         idx = 0;
-        for (var k = 0; k < mons.length; k++) { if (mons[k].top <= sy + 130) idx = k; }
-        if (sy + 130 > yTop + yH) idx = 99;
+        for (var k = 0; k < mons.length; k++) { if (mons[k].top <= sy + 200) idx = k; }
+        if (sy + 200 > yTop + yH) idx = 99;
       }
       if (idx !== cur) {
         cur = idx;
@@ -308,7 +315,7 @@
     items.forEach(function (x) {
       var li = el("li");
       li.innerHTML = INV_ICON;
-      var b = el("b", null, fmt(x[0]));
+      var b = el("b", null, (reduce.matches || !("IntersectionObserver" in window)) ? fmt(x[0]) : "0");
       li.appendChild(b); li.appendChild(el("span", null, x[1]));
       $("stats").appendChild(li);
       nums.push([b, x[0]]);
@@ -327,7 +334,7 @@
 
     // commits per month chart
     (function () {
-      var W = 720, Hh = 210, L = 36, R = 12, T = 28, B = 28;
+      var W = 720, Hh = 250, L = 44, R = 14, T = 36, B = 38;
       var vals = D.months.map(function (m) { return s.git.commits_by_month[m.month] || 0; });
       var max = Math.max.apply(null, vals);
       var X = function (i) { return L + i * (W - L - R) / 11; };
@@ -346,10 +353,11 @@
       vals.forEach(function (v, i) {
         svgEl(svg, "circle", { cx: X(i), cy: Y(v), r: 5, fill: v ? "#131313" : "#cfcfc8" });
         if (v) svgEl(svg, "text", { x: X(i), y: Y(v) - 10, "text-anchor": "middle" }).textContent = String(v);
-        svgEl(svg, "text", { x: X(i), y: Hh - 8, "text-anchor": "middle" }).textContent = D.months[i].name.slice(0, 3);
+        svgEl(svg, "text", { x: X(i), y: Hh - 10, "text-anchor": "middle" }).textContent = D.months[i].name.slice(0, 3);
       });
       svgEl(svg, "text", { x: 4, y: Y(max) + 4 }).textContent = String(max);
       svgEl(svg, "text", { x: 4, y: Y(0) + 4 }).textContent = "0";
+      $("curve").setAttribute("tabindex", "0"); $("curve").setAttribute("role", "region"); $("curve").setAttribute("aria-label", "Commits per month chart, scrollable");
       $("curve").appendChild(svg);
     })();
 
