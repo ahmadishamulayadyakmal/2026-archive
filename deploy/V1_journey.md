@@ -145,4 +145,5 @@ Commit 5a5b3f5. Before the fixes live `/screens/_shot.mjs` returned 200 with loc
   - `gemini-3.5-flash-lite:generateContent` CORS preflight from `https://archive-2026-lovat.vercel.app`: HTTP 200 OK (`Access-Control-Allow-Headers: content-type,x-goog-api-key`).
   - Local `deploy/v4_test.mjs` (`deploy/v4_test_r7_local.txt`): ALL PASS, including live invalid-key error against `gemini-3.5-flash-lite` (`"API key not valid."`). Frame timing: 1280 CPU 1x avg 8.0 ms / p95 9.4 ms / 0 over 20 ms; 320 CPU 4x avg 4.6 ms / p95 8.3 ms / 0 over 33 ms.
   - Local `deploy/v7_test.mjs` (`deploy/v7_test_local.txt`): ALL PASS.
+  - Live Vercel deploy (commit `b678910` -> `https://archive-2026-lovat.vercel.app`): HTTP 200 on `/`, `/index.html`, `/style.css`, `/app.js`, `/data.json`; 404 on `/README.md`. `deploy/v7_test_live.txt`: ALL PASS. `deploy/cold_r7.txt` (3 runs, 320/1280, CPU 4x): ALL OK, 0 errors.
   - Not tested: successful answer with a real Gemini key.
