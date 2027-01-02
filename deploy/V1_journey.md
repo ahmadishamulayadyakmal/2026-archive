@@ -156,3 +156,4 @@ Commit 5a5b3f5. Before the fixes live `/screens/_shot.mjs` returned 200 with loc
 - Added `@media print` stylesheet, `canonical` link, `robots.txt`, `sitemap.xml`, and generated `site/og.png` (`1200x630`, via `deploy/make_og.mjs`); wired `og:image` and `twitter:image` plus `cover_image` in `post/devto_post.md`.
 - Converted Round 7 test logs from UTF-16LE to UTF-8.
 - Local tests (2027-01-02): `v6_test.mjs` ALL PASS, `v7_test.mjs` ALL PASS, `v8_test.mjs` (`deploy/v8_test_local.txt`) ALL PASS, privacy scan across 30 files in `site/`: 0 hits.
+- Live Vercel deploy (commit `1a3d906` -> `https://archive-2026-lovat.vercel.app`): HTTP 200 on `/`, `/og.png`, `/robots.txt`, `/sitemap.xml`; 404 on `/README.md`. `deploy/v8_test_live.txt`: ALL PASS. `deploy/cold_r8.txt` (3 runs, 320/1280, CPU 4x): ALL OK, 0 errors.
