@@ -5,12 +5,12 @@ A static site for the DEV "Build Your 2026 Archive" challenge. It shows 2026 as 
 ## What it has
 - Hero with a giant 2026, floating cards with real screenshots and charts, and a year progress line that fills while you scroll.
 - 12 month blocks. Each has a big month name, a commit bar that fills when it comes into view, a count-up of commits, a short monthly intro, and event cards that slide in.
-- Reading panel: click any card for a 5-part story (173-246 words), key-number chips, source citation, pinned Close button, backdrop click-to-close, Prev/Next navigation, arrow-key browsing, and `#event-N` deep links with Copy link.
+- Reading panel: click any card for a 5-part story (173-246 words), key-number chips, source citation, full-screen image lightbox for real screenshots/charts, modal focus trap, pinned Close button, backdrop click-to-close, Prev/Next navigation, arrow-key browsing, and `#event-N` deep links with Copy link.
 - Category filter chips with event counts, instant keyword search across all 28 stories, and a one-click Reset button.
 - Months with no verified event say "Quiet month" and show an empty dashed bar. Six months are quiet: January, February, June, July, August, October. Nothing is invented.
 - Floating bottom bar with Prev / Next month buttons and 12 clickable progress segments to jump to any month.
-- Numbers section: 276 commits, 73 reading lessons, 5,400 vocabulary words, 115 thesis pages, 21,640 files in a photo backup. They count up. An interactive commits-per-month chart jumps to the clicked month.
-- Keyboard and screen reader friendly. Reduced motion shows everything static.
+- Numbers section: 276 commits, 73 reading lessons, 5,400 vocabulary words, 115 thesis pages, 21,640 files in a photo backup. They count up. Interactive category breakdown bar (solo-filters the year on click) and an interactive commits-per-month chart (jumps to the clicked month).
+- WCAG 2.1 AA checked contrast, keyboard and screen reader friendly, print stylesheet, Open Graph preview image (`og.png`), `robots.txt`/`sitemap.xml`, and reduced-motion support.
 - "Ask my 2026": starter question chips, Gemini (`gemini-3.5-flash-lite`) Q&A with a Clear key button, and a local keyword-search fallback with clickable event links when no key is pasted.
 
 ## Run it

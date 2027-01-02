@@ -1,0 +1,19 @@
+PASS [320] no hscroll, 0 broken imgs, aria-modal=true {"hscroll":false,"broken":0,"anims":21,"modal":"true"}
+PASS [320] 0 console errors
+PASS [768] no hscroll, 0 broken imgs, aria-modal=true {"hscroll":false,"broken":0,"anims":43,"modal":"true"}
+PASS [768] 0 console errors
+PASS [1280] no hscroll, 0 broken imgs, aria-modal=true {"hscroll":false,"broken":0,"anims":41,"modal":"true"}
+PASS [1280] 0 console errors
+PASS [reduced-1280] no hscroll, 0 broken imgs, aria-modal=true {"hscroll":false,"broken":0,"anims":0,"modal":"true"}
+PASS [reduced-1280] reduced motion 0 running animations count=0
+PASS [reduced-1280] 0 console errors
+PASS WCAG AA contrast >= 4.5:1 for dim, blue, code, photo {"dimOnPaper":5.07,"blueOnPaper":5.01,"codeOnWhite":5.03,"photoOnWhite":5.27}
+PASS SEO meta tags, og.png 1200x630, robots.txt & sitemap.xml HTTP 200 {"ogImg":"https://archive-2026-lovat.vercel.app/og.png","twImg":"https://archive-2026-lovat.vercel.app/og.png","can":"https://archive-2026-lovat.vercel.app/","statuses":[200,200,200],"ogDim":{"w":1200,"h":630}}
+PASS SVG illustration event has no Zoom button
+PASS Real image event has Zoom button
+PASS Lightbox opens with loaded image, caption, and focus on lb-close {"open":true,"imgOk":true,"cap":"Screenshot of the app — HaoYu reading screen with pinyin","focused":"lb-close"}
+PASS Escape closes lightbox only, clears img, keeps card open, returns focus to c-zoom {"lbHidden":true,"lbEmpty":true,"cardStillOpen":true,"focusBack":"c-zoom"}
+PASS Focus trap wraps Tab and Shift+Tab inside reading panel {"first":"c-close","last":"c-next","wrappedBack":true,"wrappedFwd":true}
+PASS Category breakdown renders 5 bars and legend chips {"segs":5,"legs":["Code 12","Research 11","Language 2","Video 2","Photo 1"]}
+PASS Clicking Research in category breakdown solos 11 Research events {"shown":11,"resetVis":true}
+ALL PASS

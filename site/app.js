@@ -4,7 +4,7 @@
 
   function start(D) {
     var NS = "http://www.w3.org/2000/svg";
-    var COLORS = { code: "#d9480f", research: "#0a7d7d", video: "#d63364", language: "#4b3fe0", photo: "#9a7400" };
+    var COLORS = { code: "#c83f0a", research: "#0a7d7d", video: "#d63364", language: "#4b3fe0", photo: "#8a6600" };
     var TINT = { code: "#ffe4d6", research: "#d6f0ef", video: "#fbd9e3", language: "#e3e0ff", photo: "#fbefc4" };
     var KIND = { code: "Code", research: "Research", language: "Language", photo: "Photo", video: "Video" };
     var CATS = [["code", "Code"], ["research", "Research"], ["language", "Language"], ["photo", "Photo"], ["video", "Video"]];
@@ -223,6 +223,15 @@
       if (searchEl) searchEl.value = "";
       applyFilter();
     });
+    function soloCategory(cat) {
+      CATS.forEach(function (c) {
+        active[c[0]] = (c[0] === cat);
+        chipBtns[c[0]].setAttribute("aria-pressed", String(active[c[0]]));
+      });
+      if (searchEl) searchEl.value = "";
+      applyFilter();
+      $("year").scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+    }
     function applyFilter() {
       var qRaw = searchEl ? searchEl.value.trim() : "";
       var q = qRaw.toLowerCase();
@@ -242,8 +251,27 @@
       measure();
     }
 
-    // ---------- detail card ----------
+    // ---------- detail card & image lightbox ----------
     var card = $("card"), scrim = $("scrim"), cPrev = $("c-prev"), cNext = $("c-next"), cPos = $("c-pos"), cCopy = $("c-copy"), sel = -1;
+    var lightbox = $("lightbox"), lbStage = $("lb-stage"), lbCap = $("lb-cap"), lbClose = $("lb-close");
+    function openLightbox(ix) {
+      if (!lightbox || !IMG[ix]) return;
+      var pad = CONTAIN[ix] ? ' style="background:' + CONTAIN[ix] + '"' : "";
+      lbStage.innerHTML = '<img src="img/e' + (ix < 10 ? "0" : "") + ix + '.webp" alt="' + IMG[ix] + '"' + pad + '>';
+      lbCap.textContent = CAPT[capOf(ix)] + " \u2014 " + IMG[ix];
+      lightbox.hidden = false;
+      lbClose.focus({ preventScroll: true });
+    }
+    function closeLightbox() {
+      if (!lightbox || lightbox.hidden) return;
+      lightbox.hidden = true;
+      lbStage.textContent = "";
+      var z = $("c-zoom");
+      if (z) z.focus({ preventScroll: true });
+      else $("c-title").focus({ preventScroll: true });
+    }
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
     function visibleIndices() {
       var out = [];
       evs.forEach(function (st, idx) { if (!st.btn.classList.contains("off")) out.push(idx); });
@@ -270,7 +298,17 @@
       st.btn.setAttribute("aria-expanded", "true");
       card.style.setProperty("--c", COLORS[e.category]);
       $("c-media").innerHTML = mediaHTML(i, e.category, true, true);
-      var im = $("c-media").querySelector("img"); if (im) im.setAttribute("alt", "");
+      var im = $("c-media").querySelector("img");
+      if (im) {
+        im.setAttribute("alt", "");
+        if (IMG[i]) {
+          im.addEventListener("click", function () { openLightbox(i); });
+          var zb = el("button", "zbtn", "Zoom \u2197");
+          zb.type = "button"; zb.id = "c-zoom"; zb.setAttribute("aria-label", "Enlarge image");
+          zb.addEventListener("click", function () { openLightbox(i); });
+          $("c-media").appendChild(zb);
+        }
+      }
       $("c-kind").textContent = KIND[e.category] + ", " + st.m.name;
       $("c-title").textContent = e.title;
       $("c-date").textContent = e.date;
@@ -309,8 +347,32 @@
       } else { cCopy.textContent = hash; }
     });
     document.addEventListener("keydown", function (e) {
+      if (lightbox && !lightbox.hidden) {
+        if (e.key === "Escape") { e.preventDefault(); closeLightbox(); }
+        else if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); }
+        return;
+      }
       if (card.hidden) return;
       if (e.key === "Escape") { closeCard(); return; }
+      if (e.key === "Tab") {
+        var fList = [].slice.call(card.querySelectorAll('button:not([disabled]):not([hidden]),a[href],[tabindex]:not([tabindex="-1"])')).filter(function (node) {
+          return node.id !== "c-title" && node.offsetParent !== null;
+        });
+        if (fList.length) {
+          var first = fList[0], last = fList[fList.length - 1], act = document.activeElement;
+          if (act === $("c-title")) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          } else if (e.shiftKey && act === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && act === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
       var tag = document.activeElement && document.activeElement.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (e.key === "ArrowLeft") stepCard(-1);
@@ -416,6 +478,32 @@
       }, { threshold: 0.25 });
       io2.observe($("stats")); io2.observe($("curve"));
     } else $("curve").classList.add("drawn");
+
+    // ---------- category breakdown bar ----------
+    (function () {
+      var bar = $("catbar"), leg = $("catleg");
+      if (!bar || !leg) return;
+      var sorted = CATS.slice().sort(function (a, b) { return (catCounts[b[0]] || 0) - (catCounts[a[0]] || 0); });
+      sorted.forEach(function (c) {
+        var count = catCounts[c[0]] || 0;
+        var seg = el("button", "catseg");
+        seg.type = "button";
+        seg.style.setProperty("--c", COLORS[c[0]]);
+        seg.style.setProperty("--w", String(count));
+        seg.setAttribute("aria-label", "Filter by " + c[1] + ": " + count + (count === 1 ? " event" : " events"));
+        seg.title = c[1] + ": " + count;
+        seg.addEventListener("click", function () { soloCategory(c[0]); });
+        bar.appendChild(seg);
+        var lb = el("button", "catbtn");
+        lb.type = "button";
+        var dot = el("i"); dot.style.setProperty("--c", COLORS[c[0]]);
+        lb.appendChild(dot);
+        lb.appendChild(document.createTextNode(c[1] + " "));
+        lb.appendChild(el("span", "mono", String(count)));
+        lb.addEventListener("click", function () { soloCategory(c[0]); });
+        leg.appendChild(lb);
+      });
+    })();
 
     // commits per month chart (clickable points jump to month)
     (function () {

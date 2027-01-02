@@ -10,9 +10,15 @@
 <meta property="og:title" content="My 2026 Archive: a year in progress">
 <meta property="og:description" content="Twelve months of verified code, research, video, language and photo work from 2026, built from git logs and file dates.">
 <meta property="og:url" content="https://archive-2026-lovat.vercel.app">
+<link rel="canonical" href="https://archive-2026-lovat.vercel.app/">
+<meta property="og:image" content="https://archive-2026-lovat.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My 2026 Archive: a year in progress">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="My 2026 Archive: a year in progress">
 <meta name="twitter:description" content="Twelve months of verified code, research, video, language and photo work from 2026, built from git logs and file dates.">
+<meta name="twitter:image" content="https://archive-2026-lovat.vercel.app/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%278%27 fill=%27%23ffd22e%27/%3E%3C/svg%3E">
 <link rel="preload" href="vendor/fonts/epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,6 +78,12 @@
     <div class="headrow"><h2 id="h-log" class="rv">The numbers</h2></div>
     <p class="hint">Totals for 2026. All numbers come from the same data file as the cards.</p>
     <ul class="inv" id="stats" aria-label="Year totals"></ul>
+    <h3 class="sub3 rv">Events by category</h3>
+    <p class="hint">All 28 verified events. Select any category to filter the year.</p>
+    <div class="catwrap" id="catwrap">
+      <div class="catbar" id="catbar" role="group" aria-label="Events by category proportion"></div>
+      <div class="catleg" id="catleg" role="group" aria-label="Filter year by category"></div>
+    </div>
     <h3 class="sub3 rv">Commits per month</h3>
     <p class="hint">A month with no commits found sits on the baseline.</p>
     <div class="curve" id="curve"></div>
@@ -110,7 +122,7 @@
 </div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
-<aside class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="c-title" hidden>
+<aside class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="c-title" hidden>
   <button class="x" id="c-close" type="button" aria-label="Close event">Close</button>
   <div class="c-media" id="c-media"></div>
   <div class="c-body" id="c-body">
@@ -129,6 +141,12 @@
     </div>
   </div>
 </aside>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full image preview" hidden>
+  <button class="x lb-close" id="lb-close" type="button" aria-label="Close image preview">Close</button>
+  <div class="lb-stage" id="lb-stage"></div>
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
 
 <div class="hud" id="hud" role="group" aria-label="Month controls">
   <button class="hb" id="prev" type="button" aria-label="Previous month">&#8592; Prev</button>

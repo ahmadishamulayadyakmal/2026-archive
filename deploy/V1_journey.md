@@ -147,3 +147,12 @@ Commit 5a5b3f5. Before the fixes live `/screens/_shot.mjs` returned 200 with loc
   - Local `deploy/v7_test.mjs` (`deploy/v7_test_local.txt`): ALL PASS.
   - Live Vercel deploy (commit `b678910` -> `https://archive-2026-lovat.vercel.app`): HTTP 200 on `/`, `/index.html`, `/style.css`, `/app.js`, `/data.json`; 404 on `/README.md`. `deploy/v7_test_live.txt`: ALL PASS. `deploy/cold_r7.txt` (3 runs, 320/1280, CPU 4x): ALL OK, 0 errors.
   - Not tested: successful answer with a real Gemini key.
+
+## Round 8: WCAG AA contrast, chart lightbox, modal focus trap, category breakdown, OG image & SEO (2027-01-02)
+- Verified and tuned palette contrast to WCAG 2.1 AA (`dimOnPaper: 5.07:1`, `blueOnPaper: 5.01:1`, `codeOnWhite: 5.03:1`, `photoOnWhite: 5.27:1`, quiet month stroke `#8f8f85` `3.18:1` large display).
+- Added a full-screen image lightbox (`#lightbox`) with Zoom button on the 15 real screenshots/charts/video frames (none on inline SVG illustrations), uncropped `contain` preview, caption, backdrop click-to-close, and layered `Escape` handling (closes lightbox first while keeping `#card` open and returning focus to `#c-zoom`).
+- Set `aria-modal="true"` and added a `Tab`/`Shift+Tab` focus trap inside `#card`.
+- Added an interactive **Events by category** proportional bar and legend inside `#numbers` that solo-filters `#year` on click.
+- Added `@media print` stylesheet, `canonical` link, `robots.txt`, `sitemap.xml`, and generated `site/og.png` (`1200x630`, via `deploy/make_og.mjs`); wired `og:image` and `twitter:image` plus `cover_image` in `post/devto_post.md`.
+- Converted Round 7 test logs from UTF-16LE to UTF-8.
+- Local tests (2027-01-02): `v6_test.mjs` ALL PASS, `v7_test.mjs` ALL PASS, `v8_test.mjs` (`deploy/v8_test_local.txt`) ALL PASS, privacy scan across 30 files in `site/`: 0 hits.
