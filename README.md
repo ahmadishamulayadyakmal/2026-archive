@@ -3,14 +3,15 @@
 A static site for the DEV "Build Your 2026 Archive" challenge. It shows 2026 as a scroll-driven progress view: 12 month blocks that fill as you scroll, a progress line across the top, and 28 event cards with images. Each event is tagged by category: code, research, video, language, photo.
 
 ## What it has
-- Hero with a giant 2026, floating cards with real screenshots and charts, and a year progress line that fills while you scroll.
+- Hero with a giant 2026, drifting ambient radial glows, floating cards with real screenshots and charts, smooth cursor parallax, and a year progress line that fills while you scroll.
+- Seamless kinetic marquee ribbon under the hero showing verified year totals (pauses on hover).
 - 12 month blocks. Each has a big month name, a commit bar that fills when it comes into view, a count-up of commits, a short monthly intro, and event cards that slide in.
 - Reading panel: click any card for a 5-part story (173-246 words), key-number chips, source citation, full-screen image lightbox for real screenshots/charts, modal focus trap, pinned Close button, backdrop click-to-close, Prev/Next navigation, arrow-key browsing, and `#event-N` deep links with Copy link.
 - Category filter chips with event counts, instant keyword search across all 28 stories, and a one-click Reset button.
 - Months with no verified event say "Quiet month" and show an empty dashed bar. Six months are quiet: January, February, June, July, August, October. Nothing is invented.
 - Floating bottom bar with Prev / Next month buttons and 12 clickable progress segments to jump to any month.
 - Numbers section: 276 commits, 73 reading lessons, 5,400 vocabulary words, 115 thesis pages, 21,640 files in a photo backup. They count up. Interactive category breakdown bar (solo-filters the year on click) and an interactive commits-per-month chart (jumps to the clicked month).
-- WCAG 2.1 AA checked contrast, keyboard and screen reader friendly, print stylesheet, Open Graph preview image (`og.png`), `robots.txt`/`sitemap.xml`, and reduced-motion support.
+- WCAG 2.1 AA checked contrast, keyboard and screen reader friendly, living GPU-friendly motion (3D card tilt on desktop hover, shimmering progress bars, pulsing chart peak, spinning AI guide badge, staggered stat reveals), print stylesheet, Open Graph preview image (`og.png`), `robots.txt`/`sitemap.xml`, and strict reduced-motion support (0 running animations).
 - "Ask my 2026": starter question chips, Gemini (`gemini-3.5-flash-lite`) Q&A with a Clear key button, and a local keyword-search fallback with clickable event links when no key is pasted.
 
 ## Run it

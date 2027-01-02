@@ -157,3 +157,11 @@ Commit 5a5b3f5. Before the fixes live `/screens/_shot.mjs` returned 200 with loc
 - Converted Round 7 test logs from UTF-16LE to UTF-8.
 - Local tests (2027-01-02): `v6_test.mjs` ALL PASS, `v7_test.mjs` ALL PASS, `v8_test.mjs` (`deploy/v8_test_local.txt`) ALL PASS, privacy scan across 30 files in `site/`: 0 hits.
 - Live Vercel deploy (commit `1a3d906` -> `https://archive-2026-lovat.vercel.app`): HTTP 200 on `/`, `/og.png`, `/robots.txt`, `/sitemap.xml`; 404 on `/README.md`. `deploy/v8_test_live.txt`: ALL PASS. `deploy/cold_r8.txt` (3 runs, 320/1280, CPU 4x): ALL OK, 0 errors.
+
+## Round 9: living, kinetic animations (2027-01-02)
+- Pure CSS + vanilla JS (`transform`/`opacity` only, zero libraries), honoring `prefers-reduced-motion: reduce` (0 running animations).
+- Hero: two slow-drifting radial ambient glow blobs, smooth lerp-damped cursor parallax (unitless `--mx`/`--my`, desktop hover only), marching dotted arc, twinkling sparkles, gently floating scribbles, bobbing floating cards (dampened to `-3px` on mobile to protect N-1 clearances), and a nudging CTA arrow.
+- Added a seamless infinite marquee ribbon (`.ticker`) under the hero driven by verified `D.stats` (pauses on hover).
+- Timeline & cards: flowing gradient shimmer on top progress line and month bars, subtle 3D perspective tilt + cursor specular sheen on `.ev` cards (desktop hover only), gently animated marks inside inline SVG illustrations, and a live pulsing status dot in the bottom HUD for active months.
+- Numbers & Guide: staggered stat card entrances with star pops, unfolding category bar, pulsing orange ring on the peak month (November, 119 commits) in the chart, and a slowly spinning guide badge that speeds up while waiting on Gemini.
+- Local tests (`v4`, `v6`, `v7`, `v8`, `v9`): ALL PASS; frame timing stays silky fast (`1280` CPU 1x avg 4.2 ms / p95 4.3 ms / 0 over 20 ms; `320` CPU 4x avg 13.0 ms / p95 13.2 ms / 0 over 33 ms). Privacy scan (30 files): 0 hits.

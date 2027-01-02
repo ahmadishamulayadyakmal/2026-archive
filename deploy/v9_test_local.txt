@@ -1,0 +1,17 @@
+PASS [320] no hscroll, 2 hero glows, 14 ticker items, peak-ring present {"hscroll":false,"glows":2,"tickerItems":14,"peakRing":true,"anims":40}
+PASS [320] N-1 hero cards still clear header pill and 2026 wordmark {"ok":true,"pillBottom":80,"bigTop":252,"boxes":[{"top":86,"bottom":224},{"top":87,"bottom":223}]}
+PASS [320] 0 console errors
+PASS [768] no hscroll, 2 hero glows, 14 ticker items, peak-ring present {"hscroll":false,"glows":2,"tickerItems":14,"peakRing":true,"anims":62}
+PASS [768] 0 console errors
+PASS [1280] no hscroll, 2 hero glows, 14 ticker items, peak-ring present {"hscroll":false,"glows":2,"tickerItems":14,"peakRing":true,"anims":61}
+PASS [1280] active motion has > 10 live animations count=61
+PASS [1280] N-1 hero cards still clear header pill and HUD {"ok":true,"bad":[]}
+PASS [1280] stats, catwrap, and curve animate in on scroll {"statsIn":true,"catIn":true,"curveDrawn":true}
+PASS [1280] 0 console errors
+PASS [reduced-1280] no hscroll, 2 hero glows, 14 ticker items, peak-ring present {"hscroll":false,"glows":2,"tickerItems":14,"peakRing":true,"anims":0}
+PASS [reduced-1280] reduced motion has strictly 0 running animations count=0
+PASS [reduced-1280] reduced motion keeps stats, catbar visible & hides peak-ring {"statsOp":"1","catTr":"none","peakDisp":"none"}
+PASS [reduced-1280] 0 console errors
+PASS Hero pointer parallax updates --mx and --my {"mx":"0.7277","my":"-0.6892"}
+PASS 3D card tilt activates on pointermove and resets on pointerleave {"on":true,"rx":"2.10deg","ry":"2.45deg","off":true}
+ALL PASS

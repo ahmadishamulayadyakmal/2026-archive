@@ -57,7 +57,7 @@
       else if (m === "shelf") g = '<path d="M60 246h280M60 154h280" ' + ln + '/>' + [[78, 66, 90, 0], [108, 50, 106, 1], [136, 70, 84, 0], [176, 54, 100, 1], [208, 62, 92, 0], [244, 56, 98, 0]].map(function (b) { return '<rect x="' + b[0] + '" y="' + (154 - b[2]) + '" width="' + (b[1] * .5) + '" height="' + b[2] + '" rx="5" fill="' + (b[3] ? A : "#fff") + '" stroke="' + I + '" stroke-width="5"/>'; }).join("") + [[80, 50, 70, 1], [114, 44, 86, 0], [150, 56, 78, 0], [194, 42, 96, 1], [232, 60, 74, 0]].map(function (b) { return '<rect x="' + b[0] + '" y="' + (246 - b[2]) + '" width="' + (b[1] * .5) + '" height="' + b[2] + '" rx="5" fill="' + (b[3] ? A : "#fff") + '" stroke="' + I + '" stroke-width="5"/>'; }).join("");
       else if (m === "frames") { for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) g += '<rect x="' + (74 + c * 68) + '" y="' + (70 + r * 62) + '" width="54" height="48" rx="9" fill="' + ((r * 4 + c) % 5 === 0 ? A : "#fff") + '" stroke="' + I + '" stroke-width="5"/>'; }
       // hand-drawn marks (deterministic from the event number)
-      var rr = (ix * 37 + 11) % 100, mk = '<g fill="none" stroke-linecap="round" stroke-width="7"><path d="M' + (30 + rr % 40) + ' 40v26M' + (17 + rr % 40) + ' 53h26" stroke="#7b61ff"/><path d="M340 ' + (230 + rr % 30) + 'c14-12 30 6 14 14s-24-10-6-18" stroke="#f07a2a"/><path d="M40 262c30-6 60-10 90-8" stroke="#ffd22e" stroke-width="9"/></g>';
+      var rr = (ix * 37 + 11) % 100, mk = '<g fill="none" stroke-linecap="round" stroke-width="7"><path class="mk-plus" d="M' + (30 + rr % 40) + ' 40v26M' + (17 + rr % 40) + ' 53h26" stroke="#7b61ff"/><path class="mk-squig" d="M340 ' + (230 + rr % 30) + 'c14-12 30 6 14 14s-24-10-6-18" stroke="#f07a2a"/><path d="M40 262c30-6 60-10 90-8" stroke="#ffd22e" stroke-width="9"/></g>';
       return '<svg class="illo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="300" fill="' + T + '"/>' + mk + g + "</svg>";
     }
     var CAPT = { shot: "Screenshot of the app", fig: "Figure from the project", frame: "Frame from the video", illo: "Illustration" };
@@ -115,6 +115,57 @@
     } else rvs.forEach(function (n) { n.classList.add("in"); });
     requestAnimationFrame(function () { heroEl.classList.add("ready", "draw"); });
 
+    // smooth cursor-reactive hero parallax (desktop hover only, self-stopping rAF)
+    if (!reduce.matches && window.matchMedia("(hover: hover)").matches) {
+      var pxT = 0, pyT = 0, pxC = 0, pyC = 0, pRaf = 0;
+      function pStep() {
+        pxC += (pxT - pxC) * 0.08;
+        pyC += (pyT - pyC) * 0.08;
+        heroEl.style.setProperty("--mx", pxC.toFixed(4));
+        heroEl.style.setProperty("--my", pyC.toFixed(4));
+        if (Math.abs(pxT - pxC) > 0.002 || Math.abs(pyT - pyC) > 0.002) {
+          pRaf = requestAnimationFrame(pStep);
+        } else { pRaf = 0; }
+      }
+      heroEl.addEventListener("pointermove", function (e) {
+        var r = heroEl.getBoundingClientRect();
+        pxT = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+        pyT = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+        if (!pRaf) pRaf = requestAnimationFrame(pStep);
+      });
+      heroEl.addEventListener("pointerleave", function () {
+        pxT = 0; pyT = 0;
+        if (!pRaf) pRaf = requestAnimationFrame(pStep);
+      });
+    }
+
+    // kinetic editorial marquee (populated from verified stats, duplicated for seamless loop)
+    (function () {
+      var tr = $("ticker-track");
+      if (!tr) return;
+      var quietN = D.months.filter(function (m) { return !m.events.length; }).length;
+      var evN = 0; D.months.forEach(function (m) { evN += m.events.length; });
+      var seq = [
+        [COLORS.code, fmt(s.git.commits_2026), "commits"],
+        [COLORS.research, String(s.git.repos_counted), "repositories"],
+        [COLORS.language, String(evN), "verified events"],
+        [COLORS.language, String(s.haoyu.lessons), "HaoYu lessons"],
+        [COLORS.video, fmt(s.haoyu.vocabulary_words), "HSK words"],
+        [COLORS.research, String(s.thesis.pdf_pages), "thesis pages"],
+        [COLORS.photo, String(quietN), "honest quiet months"]
+      ];
+      for (var rep = 0; rep < 2; rep++) {
+        seq.forEach(function (it) {
+          var sp = el("span");
+          var dot = el("i"); dot.style.setProperty("--c", it[0]);
+          sp.appendChild(dot);
+          sp.appendChild(el("b", null, it[1]));
+          sp.appendChild(document.createTextNode(it[2]));
+          tr.appendChild(sp);
+        });
+      }
+    })();
+
     // ---------- months: progress blocks with event cards ----------
     var mo = $("months"), evs = [], mons = [];
     var maxC = 1;
@@ -170,6 +221,26 @@
       mons.push({ m: m, sec: sec, mi: mi, c: c, num: num, emptyMsg: emptyMsg, top: 0, h: 0 });
     });
     // reveal on view
+    if (!reduce.matches && window.matchMedia("(hover: hover)").matches) {
+      var tiltCur = null;
+      mo.addEventListener("pointermove", function (e) {
+        var btn = e.target.closest && e.target.closest(".ev");
+        if (!btn) { if (tiltCur) { tiltCur.classList.remove("tilting"); tiltCur = null; } return; }
+        if (tiltCur && tiltCur !== btn) tiltCur.classList.remove("tilting");
+        tiltCur = btn;
+        var r = btn.getBoundingClientRect();
+        var nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+        var ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+        btn.style.setProperty("--px", (nx * 100).toFixed(1) + "%");
+        btn.style.setProperty("--py", (ny * 100).toFixed(1) + "%");
+        btn.style.setProperty("--rx", ((0.5 - ny) * 7).toFixed(2) + "deg");
+        btn.style.setProperty("--ry", ((nx - 0.5) * 7).toFixed(2) + "deg");
+        btn.classList.add("tilting");
+      });
+      mo.addEventListener("pointerleave", function () {
+        if (tiltCur) { tiltCur.classList.remove("tilting"); tiltCur = null; }
+      });
+    }
     if ("IntersectionObserver" in window) {
       var mio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
@@ -423,6 +494,7 @@
         cur = idx;
         var t = label(idx);
         if (hud.textContent !== t) hud.textContent = t;
+        $("hud").classList.toggle("live", idx >= 0 && idx < mons.length && mons[idx].m.events.length > 0);
         segEls.forEach(function (e, j) { e.classList.toggle("on", idx === 99 || (idx >= 0 && j <= idx)); });
       }
       if (!reduce.matches) {
@@ -459,8 +531,9 @@
       [s.photos.files_in_backup_folder, "files in photo backup"]
     ];
     var nums = [];
-    items.forEach(function (x) {
+    items.forEach(function (x, idx) {
       var li = el("li");
+      li.style.setProperty("--i", String(idx));
       li.innerHTML = INV_ICON;
       var b = el("b", null, (reduce.matches || !("IntersectionObserver" in window)) ? fmt(x[0]) : "0");
       li.appendChild(b); li.appendChild(el("span", null, x[1]));
@@ -473,11 +546,14 @@
           if (!e.isIntersecting) return;
           io2.unobserve(e.target);
           if (e.target.id === "curve") { e.target.classList.add("drawn"); return; }
+          if (e.target.id === "catwrap") { e.target.classList.add("in"); return; }
+          e.target.classList.add("in");
           if (!reduce.matches) nums.forEach(function (n) { countUp(n[0], n[1], 1500); });
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.2 });
       io2.observe($("stats")); io2.observe($("curve"));
-    } else $("curve").classList.add("drawn");
+      if ($("catwrap")) io2.observe($("catwrap"));
+    } else { $("curve").classList.add("drawn"); $("stats").classList.add("in"); if ($("catwrap")) $("catwrap").classList.add("in"); }
 
     // ---------- category breakdown bar ----------
     (function () {
@@ -528,6 +604,7 @@
       vals.forEach(function (v, i) {
         var pt = svgEl(svg, "g", { class: "pt", role: "button", tabindex: "0", "aria-label": D.months[i].name + ": " + v + " commits. Jump to month." });
         svgEl(pt, "rect", { x: X(i) - step / 2, y: 0, width: step, height: Hh, fill: "transparent" });
+        if (v === max && v > 0) svgEl(pt, "circle", { cx: X(i), cy: Y(v), r: 6, class: "peak-ring" });
         svgEl(pt, "circle", { cx: X(i), cy: Y(v), r: 5, fill: v ? "#131313" : "#cfcfc8" });
         if (v) svgEl(pt, "text", { x: X(i), y: Y(v) - 10, "text-anchor": "middle" }).textContent = String(v);
         svgEl(pt, "text", { x: X(i), y: Hh - 10, "text-anchor": "middle" }).textContent = D.months[i].name.slice(0, 3);
@@ -643,6 +720,7 @@
       syncClearKey();
       renderAnsLinks([]);
       btn.disabled = true; a.className = "answer"; a.textContent = "Asking Gemini...";
+      var guideEl = document.querySelector(".guide"); if (guideEl) guideEl.classList.add("thinking");
       var prompt = "You answer questions about one person's 2026 archive. Use ONLY the JSON below. Each month has an intro, and each event has a short text, key numbers (chips) and a longer story with the details (what, why, how, result, lessons). If the answer is not in it, say so. Do not invent events or numbers. Keep answers short.\n\nARCHIVE JSON:\n" +
         JSON.stringify(D) + "\n\nQUESTION: " + q;
       fetch(URL, {
@@ -664,7 +742,7 @@
       }).catch(function (e) {
         a.className = "answer err";
         a.textContent = "Gemini did not answer: " + e.message + "\n\n" + summary();
-      }).then(function () { btn.disabled = false; });
+      }).then(function () { btn.disabled = false; if (guideEl) guideEl.classList.remove("thinking"); });
     });
 
     measure();

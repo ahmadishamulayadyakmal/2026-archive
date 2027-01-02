@@ -1,0 +1,54 @@
+[320] base {"ev":28,"months":12,"quiet":6,"hidden":true,"hscroll":false,"anims":41}
+PASS [320] 28 events, 12 months, 6 quiet 
+PASS [320] loadstate hidden, no horizontal scroll 
+[320] images {"n":24,"broken":0,"svg":13} transfer 599 KB in 23 requests
+PASS [320] 0 broken images 
+PASS [320] all event cards revealed after scrolling {"visible":28}
+PASS [320] all 28 open a card with its own title {"opened":28,"unique":28,"srcBad":false}
+PASS [320] Enter opens + focuses card, Esc closes and returns focus {"focusInCard":true,"closed":true,"back":true}
+PASS [320] Next/Prev month change the label ["Start of 2026","January · quiet","February · quiet","January · quiet"]
+PASS [320] 0 console errors 
+[768] base {"ev":28,"months":12,"quiet":6,"hidden":true,"hscroll":false,"anims":59}
+PASS [768] 28 events, 12 months, 6 quiet 
+PASS [768] loadstate hidden, no horizontal scroll 
+[768] images {"n":24,"broken":0,"svg":13} transfer 599 KB in 23 requests
+PASS [768] 0 broken images 
+PASS [768] all event cards revealed after scrolling {"visible":28}
+PASS [768] all 28 open a card with its own title {"opened":28,"unique":28,"srcBad":false}
+PASS [768] Enter opens + focuses card, Esc closes and returns focus {"focusInCard":true,"closed":true,"back":true}
+PASS [768] Next/Prev month change the label ["Start of 2026","January · quiet","February · quiet","January · quiet"]
+PASS [768] 0 console errors 
+[1280] base {"ev":28,"months":12,"quiet":6,"hidden":true,"hscroll":false,"anims":59}
+PASS [1280] 28 events, 12 months, 6 quiet 
+PASS [1280] loadstate hidden, no horizontal scroll 
+[1280] images {"n":24,"broken":0,"svg":13} transfer 599 KB in 23 requests
+PASS [1280] 0 broken images 
+PASS [1280] all event cards revealed after scrolling {"visible":28}
+PASS [1280] all 28 open a card with its own title {"opened":28,"unique":28,"srcBad":false}
+PASS [1280] Enter opens + focuses card, Esc closes and returns focus {"focusInCard":true,"closed":true,"back":true}
+PASS [1280] Next/Prev month change the label ["Start of 2026","January · quiet","February · quiet","January · quiet"]
+PASS [1280] 0 console errors 
+[1280 cpu1 steady scroll] frames 952 avg 4.2ms p95 4.3 max 8.4 over20ms 0
+[reduced-320] base {"ev":28,"months":12,"quiet":6,"hidden":true,"hscroll":false,"anims":0}
+PASS [reduced-320] 28 events, 12 months, 6 quiet 
+PASS [reduced-320] loadstate hidden, no horizontal scroll 
+PASS [reduced-320] no running animations count=0
+[reduced-320] images {"n":24,"broken":0,"svg":13} transfer 599 KB in 23 requests
+PASS [reduced-320] 0 broken images 
+PASS [reduced-320] all 28 open a card with its own title {"opened":28,"unique":28,"srcBad":false}
+PASS [reduced-320] Enter opens + focuses card, Esc closes and returns focus {"focusInCard":true,"closed":true,"back":true}
+PASS [reduced-320] Next/Prev month change the label ["Start of 2026","January · quiet","February · quiet","January · quiet"]
+PASS [reduced-320] 0 console errors 
+[reduced-1280] base {"ev":28,"months":12,"quiet":6,"hidden":true,"hscroll":false,"anims":0}
+PASS [reduced-1280] 28 events, 12 months, 6 quiet 
+PASS [reduced-1280] loadstate hidden, no horizontal scroll 
+PASS [reduced-1280] no running animations count=0
+[reduced-1280] images {"n":24,"broken":0,"svg":13} transfer 599 KB in 23 requests
+PASS [reduced-1280] 0 broken images 
+PASS [reduced-1280] all 28 open a card with its own title {"opened":28,"unique":28,"srcBad":false}
+PASS [reduced-1280] Enter opens + focuses card, Esc closes and returns focus {"focusInCard":true,"closed":true,"back":true}
+PASS [reduced-1280] Next/Prev month change the label ["Start of 2026","January · quiet","February · quiet","January · quiet"]
+PASS [reduced-1280] 0 console errors 
+PASS bad key gives readable message "Gemini did not answer: The API key was not accepted. Check the key and try again. (API key not valid. Please pass a valid API key.)\n\nSummary (pre-written from t"
+[320 cpu4 steady scroll] frames 383 avg 13.0ms p50 13.1 p95 13.2 max 26.3 over33ms 0
+ALL PASS
