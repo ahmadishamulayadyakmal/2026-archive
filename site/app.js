@@ -81,8 +81,8 @@
     (function () {
       var pick = [23, 6, 26, 11, 19, 25, 14, 15, 18];
       // [left %, top %, tilt deg, scroll depth, width px, bob seconds]
-      var POS = [[2, 17, -5, .12, 140, 7], [16, 44, 4, .2, 150, 8.5], [3, 67, -3, .08, 136, 6.5], [74, 12, 5, .18, 150, 9], [87, 30, -4, .1, 140, 7.5],
-        [78, 50, 6, .22, 146, 8], [42, 80, -5, .14, 150, 6.8], [54, 8, 3, .1, 140, 9.2], [29, 9, -3, .2, 136, 7.2]];
+      var POS = [[2, 17, -5, .12, 140, 7], [16, 44, 4, .2, 150, 8.5], [3, 67, -3, .08, 136, 6.5], [76, 14, 5, .16, 144, 9], [87, 30, -4, .1, 140, 7.5],
+        [78, 50, 6, .22, 146, 8], [18, 72, -5, .12, 138, 6.8], [58, 13, 3, .1, 136, 9.2], [26, 13, -3, .18, 134, 7.2]];
       var box = $("floaters");
       pick.forEach(function (ix, n) {
         var e = all[ix].e, p = POS[n];
@@ -139,6 +139,7 @@
       var fill = el("i"); fill.style.setProperty("--f", (c / maxC).toFixed(3));
       bar.appendChild(fill); sec.appendChild(bar);
       if (m.intro) sec.appendChild(el("p", "mintro", m.intro));
+      var emptyMsg = null;
       if (!m.events.length) {
         sec.appendChild(el("p", "qtext", c ? c + " commits, but no verified event." : "Quiet month. No verified event, no commits found."));
       } else {
@@ -154,13 +155,19 @@
           b.innerHTML = '<span class="em">' + mediaHTML(ix, e.category, false, true) + '</span><span class="eb"><span class="ek mono">' + e.date.slice(5).replace("-", "/") + " \u00b7 " + KIND[e.category] + '</span><span class="et"></span></span>';
           b.querySelector(".et").textContent = e.title;
           b.addEventListener("click", function () { openCard(ix, true); });
-          evs.push({ i: ix, e: e, m: m, btn: b, cat: e.category });
+          var hay = (e.date + " " + e.title + " " + e.category + " " + KIND[e.category] + " " + m.name + " " + e.text + " " + e.source + " " +
+            (e.chips || []).map(function (ch) { return ch[0] + " " + ch[1]; }).join(" ") + " " +
+            (e.story || []).map(function (st) { return st.h + " " + st.p; }).join(" ")).toLowerCase();
+          evs.push({ i: ix, e: e, m: m, mi: mi, btn: b, cat: e.category, hay: hay });
           grid.appendChild(b);
         });
         sec.appendChild(grid);
+        emptyMsg = el("p", "mempty mono", "No matching events in this month.");
+        emptyMsg.hidden = true;
+        sec.appendChild(emptyMsg);
       }
       mo.appendChild(sec);
-      mons.push({ m: m, sec: sec, mi: mi, c: c, num: num, top: 0, h: 0 });
+      mons.push({ m: m, sec: sec, mi: mi, c: c, num: num, emptyMsg: emptyMsg, top: 0, h: 0 });
     });
     // reveal on view
     if ("IntersectionObserver" in window) {
@@ -189,8 +196,9 @@
       requestAnimationFrame(f);
     }
 
-    // ---------- filters ----------
-    var active = {};
+    // ---------- filters & search ----------
+    var active = {}, catCounts = {}, chipBtns = {};
+    evs.forEach(function (st) { catCounts[st.cat] = (catCounts[st.cat] || 0) + 1; });
     CATS.forEach(function (c) {
       active[c[0]] = true;
       var b = el("button", "chip");
@@ -199,28 +207,63 @@
       b.setAttribute("aria-pressed", "true");
       b.appendChild(el("i", "cd"));
       b.appendChild(document.createTextNode(c[1]));
+      b.appendChild(el("span", "cc mono", String(catCounts[c[0]] || 0)));
       b.addEventListener("click", function () {
         active[c[0]] = !active[c[0]];
         b.setAttribute("aria-pressed", String(active[c[0]]));
         applyFilter();
       });
+      chipBtns[c[0]] = b;
       $("filters").appendChild(b);
     });
+    var searchEl = $("search"), resetBtn = $("f-reset");
+    if (searchEl) searchEl.addEventListener("input", applyFilter);
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      CATS.forEach(function (c) { active[c[0]] = true; chipBtns[c[0]].setAttribute("aria-pressed", "true"); });
+      if (searchEl) searchEl.value = "";
+      applyFilter();
+    });
     function applyFilter() {
-      var n = 0;
+      var qRaw = searchEl ? searchEl.value.trim() : "";
+      var q = qRaw.toLowerCase();
+      var n = 0, perMonth = {};
       evs.forEach(function (st) {
-        var on = active[st.cat];
+        var on = active[st.cat] && (!q || st.hay.indexOf(q) >= 0);
         st.btn.classList.toggle("off", !on);
         st.btn.tabIndex = on ? 0 : -1;
-        if (on) n++;
+        if (on) { n++; perMonth[st.mi] = (perMonth[st.mi] || 0) + 1; }
       });
-      $("count").textContent = "Showing " + n + " of " + evs.length + " events.";
+      mons.forEach(function (mm) {
+        if (mm.emptyMsg) mm.emptyMsg.hidden = (perMonth[mm.mi] || 0) > 0;
+      });
+      var allActive = CATS.every(function (c) { return active[c[0]]; });
+      if (resetBtn) resetBtn.hidden = allActive && !q;
+      $("count").textContent = "Showing " + n + " of " + evs.length + " events" + (qRaw ? ' for "' + qRaw + '"' : "") + ".";
       measure();
     }
 
     // ---------- detail card ----------
-    var card = $("card"), sel = -1;
-    function openCard(i, focus) {
+    var card = $("card"), scrim = $("scrim"), cPrev = $("c-prev"), cNext = $("c-next"), cPos = $("c-pos"), cCopy = $("c-copy"), sel = -1;
+    function visibleIndices() {
+      var out = [];
+      evs.forEach(function (st, idx) { if (!st.btn.classList.contains("off")) out.push(idx); });
+      return out.length ? out : evs.map(function (_, idx) { return idx; });
+    }
+    function updateCardNav(i) {
+      var vis = visibleIndices(), pos = vis.indexOf(i);
+      if (cPos) cPos.textContent = pos >= 0 ? (pos + 1) + " / " + vis.length : (i + 1) + " / " + evs.length;
+      if (cPrev) cPrev.disabled = pos <= 0;
+      if (cNext) cNext.disabled = pos < 0 || pos >= vis.length - 1;
+      if (cCopy) cCopy.textContent = "Copy link";
+    }
+    function stepCard(dir) {
+      if (sel < 0 || card.hidden) return;
+      var vis = visibleIndices(), pos = vis.indexOf(sel);
+      if (pos < 0) return;
+      var nextPos = pos + dir;
+      if (nextPos >= 0 && nextPos < vis.length) openCard(vis[nextPos], true);
+    }
+    function openCard(i, focus, skipHash) {
       var st = evs[i], e = st.e;
       if (sel >= 0) evs[sel].btn.setAttribute("aria-expanded", "false");
       sel = i;
@@ -238,21 +281,56 @@
       var story = $("c-story"); story.textContent = "";
       (e.story || []).forEach(function (s) { story.appendChild(el("h4", null, s.h)); story.appendChild(el("p", null, s.p)); });
       $("c-src").textContent = "Source: " + e.source;
+      updateCardNav(i);
+      if (scrim) scrim.hidden = false;
       card.hidden = false;
       card.scrollTop = 0; $("c-body").scrollTop = 0;
+      if (!skipHash) { try { history.replaceState(null, "", "#event-" + (i + 1)); } catch (err) { /* ignore */ } }
       if (focus) $("c-title").focus({ preventScroll: true });
     }
     function closeCard() {
+      if (scrim) scrim.hidden = true;
       card.hidden = true;
+      try { if (/^#event-\d+$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); } catch (err) { /* ignore */ }
       if (sel >= 0) { var b = evs[sel].btn; b.setAttribute("aria-expanded", "false"); b.focus({ preventScroll: true }); }
       sel = -1;
     }
     $("c-close").addEventListener("click", closeCard);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !card.hidden) closeCard(); });
+    if (scrim) scrim.addEventListener("click", closeCard);
+    if (cPrev) cPrev.addEventListener("click", function () { stepCard(-1); });
+    if (cNext) cNext.addEventListener("click", function () { stepCard(1); });
+    if (cCopy) cCopy.addEventListener("click", function () {
+      if (sel < 0) return;
+      var hash = "#event-" + (sel + 1);
+      var link = (location.origin && location.origin !== "null") ? location.origin + location.pathname + hash : hash;
+      function done() { cCopy.textContent = "Copied!"; setTimeout(function () { if (sel >= 0) cCopy.textContent = "Copy link"; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(done).catch(function () { cCopy.textContent = hash; });
+      } else { cCopy.textContent = hash; }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (card.hidden) return;
+      if (e.key === "Escape") { closeCard(); return; }
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") stepCard(-1);
+      else if (e.key === "ArrowRight") stepCard(1);
+    });
 
     // ---------- progress: top line, month bar, big month names ----------
     var segs = $("segs"), hud = $("hudtxt"), segEls = [];
-    D.months.forEach(function () { var i = el("i"); segs.appendChild(i); segEls.push(i); });
+    D.months.forEach(function (m, mi) {
+      var seg = el("button", "seg" + (m.events.length ? " act" : ""));
+      seg.type = "button";
+      var lbl = m.name + (m.events.length ? " (" + m.events.length + (m.events.length === 1 ? " event)" : " events)") : " (quiet)");
+      seg.setAttribute("aria-label", "Jump to " + lbl);
+      seg.title = lbl;
+      seg.addEventListener("click", function () {
+        mons[mi].sec.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+      });
+      segs.appendChild(seg);
+      segEls.push(seg);
+    });
     var yearEl = $("year"), yTop = 0, yH = 1, vh = innerHeight, cur = -1, ticking = false;
     function measure() {
       vh = innerHeight;
@@ -339,12 +417,13 @@
       io2.observe($("stats")); io2.observe($("curve"));
     } else $("curve").classList.add("drawn");
 
-    // commits per month chart
+    // commits per month chart (clickable points jump to month)
     (function () {
       var W = 720, Hh = 250, L = 44, R = 14, T = 36, B = 38;
       var vals = D.months.map(function (m) { return s.git.commits_by_month[m.month] || 0; });
-      var max = Math.max.apply(null, vals);
-      var X = function (i) { return L + i * (W - L - R) / 11; };
+      var max = Math.max.apply(null, vals), mid = Math.round(max / 2);
+      var step = (W - L - R) / 11;
+      var X = function (i) { return L + i * step; };
       var Y = function (v) { return T + (Hh - T - B) * (1 - v / max); };
       var svg = svgEl(null, "svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": "Commits per month: " + D.months.map(function (m, i) { return m.name + " " + vals[i]; }).join(", ") });
       var defs = svgEl(svg, "defs", {});
@@ -353,26 +432,67 @@
       var g2 = svgEl(defs, "linearGradient", { id: "fillg", x1: "0", x2: "0", y1: "0", y2: "1" });
       svgEl(g2, "stop", { offset: "0", "stop-color": "#ffd22e", "stop-opacity": ".55" });
       svgEl(g2, "stop", { offset: "1", "stop-color": "#ffd22e", "stop-opacity": "0" });
+      svgEl(svg, "line", { x1: L, x2: W - R, y1: Y(mid), y2: Y(mid), stroke: "#e8e8e2", "stroke-dasharray": "4 6" });
       svgEl(svg, "line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "#cfcfc8" });
       var pts = vals.map(function (v, i) { return X(i) + "," + Y(v); });
       svgEl(svg, "polygon", { points: X(0) + "," + Y(0) + " " + pts.join(" ") + " " + X(11) + "," + Y(0), fill: "url(#fillg)", class: "area" });
       svgEl(svg, "polyline", { points: pts.join(" "), pathLength: 1, fill: "none", stroke: "url(#heat)", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round", class: "ln" });
       vals.forEach(function (v, i) {
-        svgEl(svg, "circle", { cx: X(i), cy: Y(v), r: 5, fill: v ? "#131313" : "#cfcfc8" });
-        if (v) svgEl(svg, "text", { x: X(i), y: Y(v) - 10, "text-anchor": "middle" }).textContent = String(v);
-        svgEl(svg, "text", { x: X(i), y: Hh - 10, "text-anchor": "middle" }).textContent = D.months[i].name.slice(0, 3);
+        var pt = svgEl(svg, "g", { class: "pt", role: "button", tabindex: "0", "aria-label": D.months[i].name + ": " + v + " commits. Jump to month." });
+        svgEl(pt, "rect", { x: X(i) - step / 2, y: 0, width: step, height: Hh, fill: "transparent" });
+        svgEl(pt, "circle", { cx: X(i), cy: Y(v), r: 5, fill: v ? "#131313" : "#cfcfc8" });
+        if (v) svgEl(pt, "text", { x: X(i), y: Y(v) - 10, "text-anchor": "middle" }).textContent = String(v);
+        svgEl(pt, "text", { x: X(i), y: Hh - 10, "text-anchor": "middle" }).textContent = D.months[i].name.slice(0, 3);
+        function jump() { mons[i].sec.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" }); }
+        pt.addEventListener("click", jump);
+        pt.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); jump(); } });
       });
       svgEl(svg, "text", { x: 4, y: Y(max) + 4 }).textContent = String(max);
+      svgEl(svg, "text", { x: 4, y: Y(mid) + 4 }).textContent = String(mid);
       svgEl(svg, "text", { x: 4, y: Y(0) + 4 }).textContent = "0";
       $("curve").setAttribute("tabindex", "0"); $("curve").setAttribute("role", "region"); $("curve").setAttribute("aria-label", "Commits per month chart, scrollable");
       $("curve").appendChild(svg);
     })();
 
     // ---------- Ask my 2026 (Gemini) ----------
-    var key = $("key");
+    var key = $("key"), clearKeyBtn = $("clear-key"), ansLinks = $("ans-links"), qEl = $("q");
     try { key.value = sessionStorage.getItem("gk") || ""; } catch (e) { /* storage blocked */ }
+    function syncClearKey() { if (clearKeyBtn) clearKeyBtn.hidden = !key.value.trim(); }
+    syncClearKey();
+    key.addEventListener("input", syncClearKey);
     key.addEventListener("change", function () {
+      syncClearKey();
       try { sessionStorage.setItem("gk", key.value.trim()); } catch (e) { /* ignore */ }
+    });
+    if (clearKeyBtn) clearKeyBtn.addEventListener("click", function () {
+      key.value = "";
+      try { sessionStorage.removeItem("gk"); } catch (e) { /* ignore */ }
+      syncClearKey();
+      key.focus();
+    });
+    var SAMPLES = [
+      "Which month was the busiest, and what happened in it?",
+      "What did you build with HaoYu?",
+      "Summarize the thesis and metallurgy research",
+      "What mistakes or lessons came up in 2026?"
+    ];
+    var qchips = $("qchips");
+    if (qchips) SAMPLES.forEach(function (text) {
+      var qb = el("button", "qchip", text);
+      qb.type = "button";
+      qb.addEventListener("click", function () {
+        qEl.value = text;
+        if (!key.value.trim()) {
+          var res = localAnswer(text);
+          $("answer").className = "answer";
+          $("answer").textContent = res.text;
+          renderAnsLinks(res.matches);
+        } else qEl.focus();
+      });
+      qchips.appendChild(qb);
+    });
+    qEl.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); $("go").click(); }
     });
     function summary() {
       var busy = D.months.slice().sort(function (a, b) { return (s.git.commits_by_month[b.month] || 0) - (s.git.commits_by_month[a.month] || 0); })[0];
@@ -384,22 +504,56 @@
         "Quiet months with no verified event: " + quiet.join(", ") + ".\n" +
         "The HaoYu Chinese reading app reached " + s.haoyu.lessons + " lessons, " + fmt(s.haoyu.vocabulary_words) + " words and " + s.haoyu.grammar_patterns + " grammar patterns. The thesis PDF has " + s.thesis.pdf_pages + " pages. The photo backup holds " + fmt(s.photos.files_in_backup_folder) + " files.";
     }
+    var STOP = { the: 1, and: 1, for: 1, what: 1, was: 1, were: 1, how: 1, did: 1, you: 1, your: 1, about: 1, with: 1, this: 1, that: 1, from: 1, have: 1, has: 1, into: 1, month: 1, 2026: 1, tell: 1, show: 1, give: 1, many: 1, which: 1, when: 1, where: 1, who: 1, are: 1, any: 1, happened: 1, came: 1, build: 1, built: 1, make: 1, made: 1, work: 1, summarize: 1 };
+    function localAnswer(question) {
+      var tokens = (question.toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter(function (t) { return !STOP[t]; });
+      if (!tokens.length) return { text: "No API key, so no AI answer.\n\n" + summary(), matches: [] };
+      var scored = evs.map(function (st) {
+        var title = (st.e.title + " " + st.e.category + " " + KIND[st.e.category] + " " + st.m.name).toLowerCase();
+        var score = 0;
+        tokens.forEach(function (t) {
+          if (title.indexOf(t) >= 0) score += 5;
+          else if (st.hay.indexOf(t) >= 0) score += 1;
+        });
+        return { st: st, score: score };
+      }).filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+      if (!scored.length) return { text: "No API key, so no AI answer.\n\n" + summary(), matches: [] };
+      var lines = scored.map(function (x) { return "- " + x.st.e.date + " (" + x.st.m.name + "): " + x.st.e.title + "\n  " + x.st.e.text; });
+      return {
+        text: "No API key, so no AI answer. Closest verified events in the archive:\n\n" + lines.join("\n\n"),
+        matches: scored.map(function (x) { return x.st; })
+      };
+    }
+    function renderAnsLinks(matches) {
+      if (!ansLinks) return;
+      ansLinks.textContent = "";
+      if (!matches || !matches.length) { ansLinks.hidden = true; return; }
+      matches.forEach(function (st) {
+        var b = el("button", "ans-link", "Open: " + st.e.title);
+        b.type = "button";
+        b.addEventListener("click", function () { openCard(st.i, true); });
+        ansLinks.appendChild(b);
+      });
+      ansLinks.hidden = false;
+    }
     $("answer").textContent = summary();
 
     // Plain documented REST call: models/<model>:generateContent, headers Content-Type + x-goog-api-key only
     // (any extra header makes Google's CORS preflight fail).
-    var MODEL = "gemini-2.5-flash";
+    var MODEL = "gemini-3.5-flash-lite";
     var URL = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent";
     function pickText(r) {
       var out = [];
-      ((r && r.candidates && r.candidates[0] && r.candidates[0].content && r.candidates[0].content.parts) || []).forEach(function (p) { if (typeof p.text === "string") out.push(p.text); });
+      ((r && r.candidates && r.candidates[0] && r.candidates[0].content && r.candidates[0].content.parts) || []).forEach(function (p) { if (typeof p.text === "string" && !p.thought) out.push(p.text); });
       return out.join("");
     }
     $("go").addEventListener("click", function () {
-      var k = key.value.trim(), q = $("q").value.trim(), a = $("answer"), btn = $("go");
-      if (!q) { a.textContent = "Type a question first."; return; }
-      if (!k) { a.className = "answer"; a.textContent = "No API key, so no AI answer.\n\n" + summary(); return; }
+      var k = key.value.trim(), q = qEl.value.trim(), a = $("answer"), btn = $("go");
+      if (!q) { a.textContent = "Type a question first."; renderAnsLinks([]); return; }
+      if (!k) { var loc = localAnswer(q); a.className = "answer"; a.textContent = loc.text; renderAnsLinks(loc.matches); return; }
       try { sessionStorage.setItem("gk", k); } catch (e) { /* ignore */ }
+      syncClearKey();
+      renderAnsLinks([]);
       btn.disabled = true; a.className = "answer"; a.textContent = "Asking Gemini...";
       var prompt = "You answer questions about one person's 2026 archive. Use ONLY the JSON below. Each month has an intro, and each event has a short text, key numbers (chips) and a longer story with the details (what, why, how, result, lessons). If the answer is not in it, say so. Do not invent events or numbers. Keep answers short.\n\nARCHIVE JSON:\n" +
         JSON.stringify(D) + "\n\nQUESTION: " + q;
@@ -426,6 +580,14 @@
     });
 
     measure();
+    var hm = /^#event-(\d+)$/.exec(location.hash);
+    if (hm) {
+      var hIdx = parseInt(hm[1], 10) - 1;
+      if (hIdx >= 0 && hIdx < evs.length) {
+        mons[evs[hIdx].mi].sec.scrollIntoView({ behavior: "auto", block: "start" });
+        openCard(hIdx, false, true);
+      }
+    }
     window.addEventListener("load", measure);
   }
 

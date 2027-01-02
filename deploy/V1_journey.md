@@ -132,3 +132,17 @@ Commit 5a5b3f5. Before the fixes live `/screens/_shot.mjs` returned 200 with loc
 - Gemini box kept. Its context is the whole data file, so it now includes all stories (53 KB of JSON); the prompt says so.
 - Tests: deploy/v6_test.mjs (local 6_test_local.txt, live 6_test_live.txt), screenshots in deploy/screens_r6/ (outside site/). Reduced motion forced both ways.
 - Not tested: real Gemini key, real phones, screen readers, Safari, Firefox. The Numbers section still counts 4 MP4 files; more videos exist now.
+
+## Round 7: UX polish, Gemini 3.5 Flash-Lite & docs sync (2027-01-02)
+- Gemini model migrated from deprecated `gemini-2.5-flash` (shutdown Dec 1, 2026) to `gemini-3.5-flash-lite`; `pickText` now skips `p.thought` parts. Added starter question chips, Ctrl/Cmd+Enter submit, Clear key button, and local keyword-search fallback with clickable event jump links.
+- Fixed Defect N-1: hero floating cards at `320px` now sit cleanly between the fixed top pill header and the `2026` wordmark; desktop card positions clear both header and bottom HUD pills. Dead CSS from earlier rounds (`.ast`, cloaked `.npc` sub-elements) removed.
+- Upgraded reading panel (`#card`): dimmed backdrop scrim (click-outside closes), flex layout so the `Close` button stays pinned on mobile/tablet while scrolling long stories, Prev/Next event navigation + `ArrowLeft`/`ArrowRight` shortcuts, and `#event-N` deep-link + Copy link support.
+- Added event counts on category filter chips, instant keyword search across all 28 stories, Reset button, and empty-month notice when filtered out.
+- Made all 12 bottom HUD month segments and all 12 commits-per-month chart points clickable to jump to that month, with a dashed midpoint guide line on the chart.
+- Added Open Graph, Twitter card, and `theme-color` meta tags in `site/index.html`.
+- Rewrote `post/devto_post.md` and updated `README.md` to match Round 7 honestly; added root `.gitignore` for local `check/` scratch outputs.
+- Tests (2027-01-02):
+  - `gemini-3.5-flash-lite:generateContent` CORS preflight from `https://archive-2026-lovat.vercel.app`: HTTP 200 OK (`Access-Control-Allow-Headers: content-type,x-goog-api-key`).
+  - Local `deploy/v4_test.mjs` (`deploy/v4_test_r7_local.txt`): ALL PASS, including live invalid-key error against `gemini-3.5-flash-lite` (`"API key not valid."`). Frame timing: 1280 CPU 1x avg 8.0 ms / p95 9.4 ms / 0 over 20 ms; 320 CPU 4x avg 4.6 ms / p95 8.3 ms / 0 over 33 ms.
+  - Local `deploy/v7_test.mjs` (`deploy/v7_test_local.txt`): ALL PASS.
+  - Not tested: successful answer with a real Gemini key.

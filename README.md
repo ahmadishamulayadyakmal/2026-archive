@@ -4,12 +4,14 @@ A static site for the DEV "Build Your 2026 Archive" challenge. It shows 2026 as 
 
 ## What it has
 - Hero with a giant 2026, floating cards with real screenshots and charts, and a year progress line that fills while you scroll.
-- 12 month blocks. Each has a big month name, a commit bar that fills when it comes into view, a count-up of commits and event cards that slide in. Click a card for details and its source.
+- 12 month blocks. Each has a big month name, a commit bar that fills when it comes into view, a count-up of commits, a short monthly intro, and event cards that slide in.
+- Reading panel: click any card for a 5-part story (173-246 words), key-number chips, source citation, pinned Close button, backdrop click-to-close, Prev/Next navigation, arrow-key browsing, and `#event-N` deep links with Copy link.
+- Category filter chips with event counts, instant keyword search across all 28 stories, and a one-click Reset button.
 - Months with no verified event say "Quiet month" and show an empty dashed bar. Six months are quiet: January, February, June, July, August, October. Nothing is invented.
-- A floating bar with Prev / Next month buttons and 12 progress segments.
-- Numbers section: 276 commits, 73 reading lessons, 5,400 vocabulary words, 115 thesis pages, 21,640 files in a photo backup. They count up. A commits-per-month chart.
-- Filter by category. Keyboard and screen reader friendly. Reduced motion shows everything static.
-- "Ask my 2026": ask questions about the data with Gemini.
+- Floating bottom bar with Prev / Next month buttons and 12 clickable progress segments to jump to any month.
+- Numbers section: 276 commits, 73 reading lessons, 5,400 vocabulary words, 115 thesis pages, 21,640 files in a photo backup. They count up. An interactive commits-per-month chart jumps to the clicked month.
+- Keyboard and screen reader friendly. Reduced motion shows everything static.
+- "Ask my 2026": starter question chips, Gemini (`gemini-3.5-flash-lite`) Q&A with a Clear key button, and a local keyword-search fallback with clickable event links when no key is pasted.
 
 ## Run it
 - Double-click `site/index.html`. No build step, no server, no libraries.
@@ -28,15 +30,15 @@ All facts come from git logs and file timestamps on the owner's machine. Details
 
 ## Google AI use
 The "Ask my 2026" box calls the Gemini API from the browser.
-- Endpoint: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent` with only the headers `Content-Type` and `x-goog-api-key` (any extra header breaks the CORS preflight).
-- Model: `gemini-2.5-flash`.
-- The CORS preflight was checked with curl from the site origin (HTTP 200).
-- The visitor pastes their own API key. It is kept only in the input box and in `sessionStorage` for that tab. It is never written to a file or sent anywhere except Google.
-- The prompt holds only the contents of `data.json` and the question, and tells the model to use only that data.
-- With no key, or if the call fails, the page shows a pre-written summary built from the data in plain code.
+- Endpoint: `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent` with only the headers `Content-Type` and `x-goog-api-key` (any extra header breaks the CORS preflight).
+- Model: `gemini-3.5-flash-lite` (migrated from deprecated `gemini-2.5-flash`). The parser skips `thought` parts and joins only visible text parts.
+- The CORS preflight for `gemini-3.5-flash-lite:generateContent` was verified with curl from the site origin on 2027-01-02 (HTTP 200 OK, allowing `content-type` and `x-goog-api-key`).
+- The visitor pastes their own API key. It is kept only in the input box and in `sessionStorage` for that tab, with a Clear key button. It is never written to a file or sent anywhere except Google.
+- The prompt holds only the contents of `data.json` (including all month intros and event stories) and the question, and tells the model to use only that data.
+- With no key, the page searches the archive locally and shows matching verified events with buttons to open them (or falls back to a pre-written summary). If the API call fails, it shows a readable error and the summary.
 
 ## Honest limits
-- The Gemini call was NOT tested with a real key. The preflight passes and a bad key gives a readable error, but a successful answer and the model name are unverified. The parser reads `candidates[0].content.parts[].text`.
+- The `gemini-3.5-flash-lite` call was NOT tested with a real key. On 2027-01-02 the CORS preflight (HTTP 200) and invalid-key error against the live Google endpoint were verified, and the request format and `thought`-part filtering were tested with a mocked response.
 - Model answers can be wrong. The prompt asks it not to invent, but that is not guaranteed.
 - A browser key is exposed to that browser. Use a restricted key.
 - Counts are as of 2026-12-31. Commit counts include merge commits. Photo counts are file counts, not photos taken in 2026.

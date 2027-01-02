@@ -1,0 +1,15 @@
+# Local test and review scratch directories under check/
+check/*/
+check/*.txt
+check/*.mjs
+check/*.ps1
+check/*.py
+check/*_check.md
+
+# Keep tracked baseline check files
+!check/raw_output.txt
+!check/site_check.md
+!check/site_test.mjs
+
+# Local-only test screenshot dumps
+deploy/screens_r7_v6/

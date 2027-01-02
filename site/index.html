@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My 2026 Archive: a year in progress</title>
 <meta name="description" content="A year of code, research, video, language and photo work shown month by month, built only from git logs and file dates.">
+<meta name="theme-color" content="#fcfcfa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My 2026 Archive: a year in progress">
+<meta property="og:description" content="Twelve months of verified code, research, video, language and photo work from 2026, built from git logs and file dates.">
+<meta property="og:url" content="https://archive-2026-lovat.vercel.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My 2026 Archive: a year in progress">
+<meta name="twitter:description" content="Twelve months of verified code, research, video, language and photo work from 2026, built from git logs and file dates.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%278%27 fill=%27%23ffd22e%27/%3E%3C/svg%3E">
 <link rel="preload" href="vendor/fonts/epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,7 +55,14 @@
     <div class="yearhead">
       <div class="headrow"><h2 id="h-year" class="rv">The year, month by month</h2><a class="mono more" href="#numbers">Numbers <i aria-hidden="true">&#8600;</i></a></div>
       <p class="hint">Scroll to move through the year. Select a card to read it. Keyboard: Tab, then Enter.</p>
-      <div class="filters" role="group" aria-label="Show event types" id="filters"></div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Show event types" id="filters"></div>
+        <div class="searchwrap">
+          <label class="sr" for="search">Search events</label>
+          <input id="search" type="search" placeholder="Search 28 events..." autocomplete="off" spellcheck="false">
+          <button class="freset" id="f-reset" type="button" hidden>Reset</button>
+        </div>
+      </div>
       <p class="note mono" id="count" role="status" aria-live="polite"></p>
     </div>
     <div class="months" id="months"></div>
@@ -74,10 +89,15 @@
         <p class="note">Paste your own Gemini API key to ask questions. The key stays in this tab (sessionStorage) and goes only to Google. Only the archive data is sent as context. No key? Read the summary below.</p>
         <label for="key">Gemini API key</label>
         <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key (kept for this tab only)">
+        <div class="qchips" id="qchips" role="group" aria-label="Sample questions"></div>
         <label for="q">Your question</label>
         <textarea id="q" rows="2" maxlength="500">Which month was the busiest, and what happened in it?</textarea>
-        <button class="btn" id="go" type="button">Ask <i aria-hidden="true">&#8599;</i></button>
+        <div class="ask-actions">
+          <button class="btn" id="go" type="button">Ask <i aria-hidden="true">&#8599;</i></button>
+          <button class="btn-ghost" id="clear-key" type="button" hidden>Clear key</button>
+        </div>
         <div class="answer" id="answer" role="status" aria-live="polite"></div>
+        <div class="ans-links" id="ans-links" hidden></div>
       </div>
     </div>
   </section>
@@ -89,6 +109,7 @@
   <p id="credits">Images: screenshots and charts from my own projects (HaoYu, Alloy Alchemist, ML and macrosegregation figures, video frames), plus illustrations drawn for this site as SVG. No outside photos. A picture shows the project an event belongs to; it is not proof of the event itself. Fonts: Epilogue, Bricolage Grotesque and IBM Plex Mono (SIL Open Font License). Style inspired by anubi.io; nothing copied.</p>
 </div></footer>
 
+<div class="scrim" id="scrim" hidden></div>
 <aside class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="c-title" hidden>
   <button class="x" id="c-close" type="button" aria-label="Close event">Close</button>
   <div class="c-media" id="c-media"></div>
@@ -100,12 +121,18 @@
     <ul class="c-chips" id="c-chips" aria-label="Key numbers"></ul>
     <div class="c-story" id="c-story"></div>
     <p class="src" id="c-src"></p>
+    <div class="c-nav" aria-label="Event navigation">
+      <button class="c-nb" id="c-prev" type="button">&#8592; Prev</button>
+      <span class="c-pos mono" id="c-pos"></span>
+      <button class="c-nb" id="c-copy" type="button">Copy link</button>
+      <button class="c-nb" id="c-next" type="button">Next &#8594;</button>
+    </div>
   </div>
 </aside>
 
 <div class="hud" id="hud" role="group" aria-label="Month controls">
   <button class="hb" id="prev" type="button" aria-label="Previous month">&#8592; Prev</button>
-  <div class="hudmid"><p class="hudtxt" id="hudtxt" aria-live="off">January</p><div class="segs" id="segs" aria-hidden="true"></div></div>
+  <div class="hudmid"><p class="hudtxt" id="hudtxt" aria-live="off">January</p><div class="segs" id="segs" role="group" aria-label="Jump to month"></div></div>
   <button class="hb" id="next" type="button" aria-label="Next month">Next &#8594;</button>
 </div>
 
